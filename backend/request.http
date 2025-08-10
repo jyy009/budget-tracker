@@ -1,0 +1,36 @@
+// BUDGETS
+
+
+###
+GET http://localhost:3000/budgets
+
+
+###
+POST http://localhost:3000/budgets
+Content-Type: application/json
+
+{
+"name": "pet",
+"max_amount": 35
+
+}
+
+###
+DELETE http://localhost:3000/budgets/7
+
+
+
+
+// PROJECTS
+
+
+###
+GET http://localhost:3000/projects
+
+###
+DELETE http://localhost:3000/projects/67feb8a855d7f17fc6ab941b
+
+###
+POST http://localhost:3000/projects
+Content-Type: application/json
+

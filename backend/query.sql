@@ -5,8 +5,8 @@
 -- (6, 'dinner', 20),
 -- (1, 'milk', 5);
 
-select * from expenses;
--- select * from budgets;
+-- select * from expenses;
+select * from budgets;
 
 -- drop table expenses;
 
