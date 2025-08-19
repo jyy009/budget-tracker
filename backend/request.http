@@ -16,16 +16,16 @@ Content-Type: application/json
 }
 
 ###
-DELETE http://localhost:3000/budgets/7
+DELETE http://localhost:3000/budgets/3
 
 
 
 
-// PROJECTS
+// EXPENSES
 
 
 ###
-GET http://localhost:3000/projects
+GET http://localhost:3000/expenses
 
 ###
 DELETE http://localhost:3000/projects/67feb8a855d7f17fc6ab941b
