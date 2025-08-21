@@ -7,17 +7,41 @@ const router = express.Router();
 
 const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret";
 
+
+router.get("/", (req, res) => {
+  res.set("Content-Type", "application/json");
+  const sql = "select * from users";
+  let data = { users: [] };
+  try {
+    db.all(sql, [], (err, rows) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      rows.forEach((row) => {
+        data.users.push({
+         username: row.username,
+         pw_hash: row.pw_hash
+        });
+      });
+      let content = JSON.stringify(data);
+      res.send(content);
+    });
+  } catch (err) {
+    console.log(err.message);
+    res.status(467);
+    res.send(`{"code": 467}, "status": "${err.message}"`);
+  }
+})
+
 router.post("/register", (req, res) => {
-  const { username, password } = req.body;
-  const hashedPassword = bcrypt.hashSync(password, 8);
+  const { username, pw_hash } = req.body;
+  const hashedPw = bcrypt.hashSync(pw_hash, 8);
 
-  const sql = "INSERT INTO users (username, password) VALUES (?, ?)";
+  const sql = "INSERT INTO users (username, pw_hash) VALUES (?, ?)";
 
-  db.run(sql, [username, hashedPassword], function (err) {
+  db.run(sql, [username, hashedPw], function (err) {
     if (err) {
-      return res
-        .status(400)
-        .json({ error: "Username already exists" });
+      return res.status(400).json({ error: "Username already exists" });
     }
     res.status(201).json({ message: "User registered", userId: this.lastID });
   });

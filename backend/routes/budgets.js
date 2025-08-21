@@ -4,7 +4,7 @@ import { db } from "../connect.js";
 
 // get all budgets from the table
 router.get("/", (req, res) => {
-  res.set("content-type", "application/json");
+  res.set("Content-Type", "application/json");
   const sql = "select * from budgets";
   let data = { budgets: [] };
   try {

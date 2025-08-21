@@ -19,6 +19,8 @@ yarn-error.log*
 *.db-wal
 *.db-shm
 budget.db
+query.sql
+request.http
 
 # Build output (Vue, Node, or others)
 dist/

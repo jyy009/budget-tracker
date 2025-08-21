@@ -1,9 +1,7 @@
-// BUDGETS
-
+//******* BUDGETS ********?//
 
 ###
 GET http://localhost:3000/budgets
-
 
 ###
 POST http://localhost:3000/budgets
@@ -19,14 +17,23 @@ Content-Type: application/json
 DELETE http://localhost:3000/budgets/3
 
 
-// USERS
+//******** USERS *******//
 
 ###
 GET http://localhost:3000/users
 
+###
+POST http://localhost:3000/users/register
+Content-Type: application/json
+
+{
+"username": "kobi",
+"pw_hash":  "kobi123123"
+
+}
 
 
-// EXPENSES
+//******* EXPENSES *******//
 
 
 ###
