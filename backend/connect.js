@@ -28,9 +28,7 @@ db.serialize(() => {
 
   db.run(`CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    f_name TEXT NOT NULL,
-    l_name TEXT NOT NULL,
-    email TEXT NOT NULL UNIQUE,
+    username TEXT UNIQUE NOT NULL,
     pw_hash TEXT NOT NULL
     )`);
 });

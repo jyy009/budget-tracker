@@ -1,7 +1,10 @@
 import express from "express";
 import cors from "cors";
 import budgetRoutes from "./routes/budgets.js";
-import expenseRoutes from "./routes/expenses.js"
+import expenseRoutes from "./routes/expenses.js";
+import userRoutes from "./routes/users.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 const app = express();
 app.use(cors());
@@ -9,10 +12,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/budgets", budgetRoutes);
 app.use("/expenses", expenseRoutes);
+app.use("/users", userRoutes);
 
-app.listen(3000, (err) => {
+const port = process.env.PORT || 8080;
+
+app.listen(port, (err) => {
   if (err) {
     console.log("error", err.message);
   }
-  console.log("App listening on port 3000");
+  console.log(`App listening on port ${port}`);
 });

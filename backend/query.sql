@@ -5,17 +5,20 @@
 -- (6, 'dinner', 20),
 -- (1, 'milk', 5);
 
--- insert into users (f_name, l_name, email, pw_hash)
+-- insert into users (username, pw_hash)
 -- values 
--- ('Teddy', 'Yoo', 'teddy@me.com', 'password');
+-- ('tedman', 'password');
+
 
 -- DROP TABLE IF EXISTS users;
 
 
 
-select * from expenses;
+-- select * from expenses;
 -- select * from budgets;
--- select * from users;
+select * from users;
+
+
 
 -- drop table expenses;
 -- ALTER TABLE budgets ADD COLUMN user_id INTEGER;
