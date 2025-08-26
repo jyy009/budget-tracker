@@ -27,12 +27,19 @@ POST http://localhost:3000/users/register
 Content-Type: application/json
 
 {
-"username": "kobi",
-"pw_hash":  "kobi123123"
-
+"username": "tedman",
+"pw_hash":  "tedman123123"
 }
 
+###
+POST http://localhost:3000/users/login
+Content-Type: application/json
 
+{
+"username": "tedman",
+"password":  "tedman123123"
+
+}
 //******* EXPENSES *******//
 
 

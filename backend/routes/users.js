@@ -7,7 +7,6 @@ const router = express.Router();
 
 const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret";
 
-
 router.get("/", (req, res) => {
   res.set("Content-Type", "application/json");
   const sql = "select * from users";
@@ -19,8 +18,8 @@ router.get("/", (req, res) => {
       }
       rows.forEach((row) => {
         data.users.push({
-         username: row.username,
-         pw_hash: row.pw_hash
+          username: row.username,
+          pw_hash: row.pw_hash,
         });
       });
       let content = JSON.stringify(data);
@@ -31,7 +30,7 @@ router.get("/", (req, res) => {
     res.status(467);
     res.send(`{"code": 467}, "status": "${err.message}"`);
   }
-})
+});
 
 router.post("/register", (req, res) => {
   const { username, pw_hash } = req.body;
@@ -48,23 +47,29 @@ router.post("/register", (req, res) => {
 });
 
 router.post("/login", (req, res) => {
+    console.log("Request body:", req.body);
+
   const { username, password } = req.body;
   const sql = "SELECT * FROM users WHERE username = ?";
 
-  db.get(sql, [username, password], (err, user) => {
+  db.get(sql, [username], (err, user) => {
     if (err) return res.status(500).json({ error: err.message });
     if (!user) return res.status(404).json({ error: "User not found" });
 
-    const passwordIsValid = bcrypt.compareSync(password, user.password);
+    const passwordIsValid = bcrypt.compareSync(password, user.pw_hash);
 
     if (!passwordIsValid) {
       return res.status(401).json({ error: "Invalid password" });
     }
 
     // Sign JWT token
-    const token = jwt.sign({ id: user.id, username: user.username }, JWT_SECRET, {
-      expiresIn: 86400, // 24 hours
-    });
+    const token = jwt.sign(
+      { id: user.id, username: user.username },
+      JWT_SECRET,
+      {
+        expiresIn: 86400, // 24 hours
+      }
+    );
 
     res.json({ message: "Login successful", token });
   });

@@ -7,16 +7,18 @@
 
 -- insert into users (username, pw_hash)
 -- values 
--- ('tedman', 'password');
+-- ('labubu', 'labubu123123');
 
 
 -- DROP TABLE IF EXISTS users;
 
 
 
+
 -- select * from expenses;
 -- select * from budgets;
 select * from users;
+
 
 
 
