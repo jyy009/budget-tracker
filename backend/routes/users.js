@@ -18,8 +18,8 @@ router.get("/", (req, res) => {
       }
       rows.forEach((row) => {
         data.users.push({
-          username: row.username,
-          pw_hash: row.pw_hash,
+          id: row.id,
+          username: row.username
         });
       });
       let content = JSON.stringify(data);
@@ -47,7 +47,7 @@ router.post("/register", (req, res) => {
 });
 
 router.post("/login", (req, res) => {
-    console.log("Request body:", req.body);
+  console.log("Request body:", req.body);
 
   const { username, password } = req.body;
   const sql = "SELECT * FROM users WHERE username = ?";
@@ -74,5 +74,6 @@ router.post("/login", (req, res) => {
     res.json({ message: "Login successful", token });
   });
 });
+
 
 export default router;
