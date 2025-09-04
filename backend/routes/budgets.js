@@ -1,14 +1,19 @@
 import express from "express";
 const router = express.Router();
 import { db } from "../connect.js";
+import verifyToken from "./authMiddleware.js";
 
 // get all budgets from the table
-router.get("/", (req, res) => {
-  res.set("Content-Type", "application/json");
-  const sql = "select * from budgets";
+router.get("/", verifyToken, (req, res) => {
+  res.set("Content-Type", "application/json")
+  
+  const sql = "select * from budgets where user_id = ?";
+
+  const userId = req.user.id
   let data = { budgets: [] };
+
   try {
-    db.all(sql, [], (err, rows) => {
+    db.all(sql, [userId], (err, rows) => {
       if (err) {
         return res.status(500).json({ error: err.message });
       }
@@ -29,13 +34,14 @@ router.get("/", (req, res) => {
   }
 });
 
-router.post("/", (req, res) => {
+router.post("/", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
-  const sql = "insert into budgets(name, max_amount) values (?, ?)";
+  const sql = "insert into budgets(name, max_amount, user_id ) values (?, ?, ?)";
+  
   let newId;
 
   try {
-    db.run(sql, [req.body.name, req.body.max_amount], function (err) {
+    db.run(sql, [req.body.name, req.body.max_amount, req.user.id], function (err) {
       if (err) throw err;
       newId = this.lastID; //built in. gives the auto increment integer
       res.status(201);

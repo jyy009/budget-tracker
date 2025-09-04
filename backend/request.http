@@ -2,15 +2,16 @@
 
 ###
 GET http://localhost:3000/budgets
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU2OTgxNDMwLCJleHAiOjE3NTcwNjc4MzB9.DgulX0zWqYlsst8_9nhz0uec9CtaAuY3cmPFfMmHiio
 
 ###
 POST http://localhost:3000/budgets
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU2OTgxNDMwLCJleHAiOjE3NTcwNjc4MzB9.DgulX0zWqYlsst8_9nhz0uec9CtaAuY3cmPFfMmHiio
 
 {
 "name": "pet",
-"max_amount": 35
-
+"max_amount": 15
 }
 
 ###
@@ -27,8 +28,8 @@ POST http://localhost:3000/users/register
 Content-Type: application/json
 
 {
-"username": "labubu",
-"pw_hash":  "labubu123123"
+"username": "kobi",
+"pw_hash":  "kobi123123"
 }
 
 ###
@@ -36,10 +37,11 @@ POST http://localhost:3000/users/login
 Content-Type: application/json
 
 {
-"username": "labubu",
-"password":  "labubu123123"
+"username": "kobi",
+"password":  "kobi123123"
 
 }
+
 //******* EXPENSES *******//
 
 

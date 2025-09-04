@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret";
+const JWT_SECRET = process.env.JWT_SECRET_KEY || "your_jwt_secret";
 
 const verifyToken = async (req, res, next) => {
   const authHeader = req.headers["authorization"];
@@ -18,4 +18,6 @@ const verifyToken = async (req, res, next) => {
   } catch (err) {
     res.status(400).json({ message: "Invalid Token" });
   }
-}
+};
+
+export default verifyToken;

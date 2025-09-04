@@ -13,7 +13,9 @@ db.serialize(() => {
   db.run(`CREATE TABLE IF NOT EXISTS budgets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
-    max_amount REAL NOT NULL
+    max_amount REAL NOT NULL,
+    user_id INTEGER,
+  FOREIGN KEY(user_id) REFERENCES users(id)
   )`);
 
   db.run(`CREATE TABLE IF NOT EXISTS expenses (

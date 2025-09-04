@@ -12,12 +12,13 @@
 
 -- DROP TABLE IF EXISTS users;
 
+-- DROP TABLE IF EXISTS budgets;
 
 
 
 -- select * from expenses;
 -- select * from budgets;
-select * from users;
+-- select * from users;
 
 
 
