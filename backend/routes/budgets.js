@@ -5,11 +5,11 @@ import verifyToken from "./authMiddleware.js";
 
 // get all budgets from the table
 router.get("/", verifyToken, (req, res) => {
-  res.set("Content-Type", "application/json")
-  
+  res.set("Content-Type", "application/json");
+
   const sql = "select * from budgets where user_id = ?";
 
-  const userId = req.user.id
+  const userId = req.user.id;
   let data = { budgets: [] };
 
   try {
@@ -36,20 +36,25 @@ router.get("/", verifyToken, (req, res) => {
 
 router.post("/", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
-  const sql = "insert into budgets(name, max_amount, user_id ) values (?, ?, ?)";
-  
+  const sql =
+    "insert into budgets(name, max_amount, user_id ) values (?, ?, ?)";
+
   let newId;
 
   try {
-    db.run(sql, [req.body.name, req.body.max_amount, req.user.id], function (err) {
-      if (err) throw err;
-      newId = this.lastID; //built in. gives the auto increment integer
-      res.status(201);
+    db.run(
+      sql,
+      [req.body.name, req.body.max_amount, req.user.id],
+      function (err) {
+        if (err) throw err;
+        newId = this.lastID; //built in. gives the auto increment integer
+        res.status(201);
 
-      let data = { status: 201, message: `budget ${newId} saved` };
-      let content = JSON.stringify(data);
-      res.send(content);
-    });
+        let data = { status: 201, message: `budget ${newId} saved` };
+        let content = JSON.stringify(data);
+        res.send(content);
+      }
+    );
   } catch (err) {
     console.log(err.message);
     res.status(500);
@@ -57,24 +62,19 @@ router.post("/", verifyToken, (req, res) => {
   }
 });
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
-  const sql = "delete from budgets where id = ?";
+  const sql = "delete from budgets where id = ? and user_id = ?";
 
-  try {
-    db.run(sql, [req.params.id], function (err) {
-      if (err) throw err;
-      res.status(500);
+  db.run(sql, [req.params.id, req.user.id], function (err) {
+    if (err) {
+      return res.status(500).json({ code: 500, status: err.message });
+    }
 
-      let data = { status: 200, message: `budget ${req.params.id} deleted` };
-      let content = JSON.stringify(data);
-      res.send(content);
-    });
-  } catch (err) {
-    console.log(err.message);
-    res.status(500);
-    res.send(`{"code": 500}, "status": "${err.message}"`);
-  }
+    let data = { status: 200, message: `budget ${req.params.id} deleted` };
+    console.log(data);
+    res.status(200).json(data);
+  });
 });
 
 export default router;

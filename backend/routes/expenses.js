@@ -1,14 +1,19 @@
 import express from "express";
 const router = express.Router();
 import { db } from "../connect.js";
+import verifyToken from "./authMiddleware.js";
+
 
 // get all expenses from the table
-router.get("/", (req, res) => {
+router.get("/", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
-  const sql = "select * from expenses";
+  const sql = "select * from expenses where user_id = ?";
+
+  const userId = req.user.id
   let data = { expenses: [] };
+
   try {
-    db.all(sql, [], (err, rows) => {
+    db.all(sql, [userId], (err, rows) => {
       if (err) {
         return res.status(500).json({ error: err.message });
       }
@@ -18,7 +23,7 @@ router.get("/", (req, res) => {
           description: row.description,
           amount: row.amount,
           budget_id: row.budget_id,
-          user_id: row.user_id
+          user_id: row.user_id,
         });
       });
       let content = JSON.stringify(data);
@@ -31,18 +36,23 @@ router.get("/", (req, res) => {
   }
 });
 
-router.post("/", (req, res) => {
+router.post("/", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
-  const sql = "insert into expenses(description, amount) values (?, ?)";
+
+  const sql = "insert into expenses(description, amount, user_id, budget_id) values (?, ?, ?, ?)";
+  
   let newId;
 
+  const {description, amount, budget_id} = req.body
+  const userId = req.user.id
+
   try {
-    db.run(sql, [req.body.name, req.body.max_amount], function (err) {
+    db.run(sql, [description, amount, userId, budget_id], function (err) {
       if (err) throw err;
       newId = this.lastID; //built in. gives the auto increment integer
       res.status(201);
 
-      let data = { status: 201, message: `budget ${newId} saved` };
+      let data = { status: 201, message: `expense ${newId} saved` };
       let content = JSON.stringify(data);
       res.send(content);
     });
@@ -53,12 +63,12 @@ router.post("/", (req, res) => {
   }
 });
 
-router.delete("/:id", (req, res) => {
+router.delete("/:id", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
-  const sql = "delete from budgets where id = ?";
+  const sql = "delete from expenses where id = ? and user_id = ?";
 
   try {
-    db.run(sql, [req.params.id], function (err) {
+    db.run(sql, [req.params.id, req.user.id], function (err) {
       if (err) throw err;
       res.status(500);
 
