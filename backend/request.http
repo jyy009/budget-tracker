@@ -2,20 +2,21 @@
 
 ###
 GET http://localhost:3000/budgets
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU2OTgxNDMwLCJleHAiOjE3NTcwNjc4MzB9.DgulX0zWqYlsst8_9nhz0uec9CtaAuY3cmPFfMmHiio
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3MDcxMzAzLCJleHAiOjE3NTcxNTc3MDN9.xKGjjL8NDp5rfOi9GbvtUtpKYq7tpDUc12C9n2_O2Y8
 
 ###
 POST http://localhost:3000/budgets
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU2OTgxNDMwLCJleHAiOjE3NTcwNjc4MzB9.DgulX0zWqYlsst8_9nhz0uec9CtaAuY3cmPFfMmHiio
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3MDcxMzAzLCJleHAiOjE3NTcxNTc3MDN9.xKGjjL8NDp5rfOi9GbvtUtpKYq7tpDUc12C9n2_O2Y8
 
 {
 "name": "pet",
-"max_amount": 15
+"max_amount": 25
 }
 
 ###
-DELETE http://localhost:3000/budgets/3
+DELETE http://localhost:3000/budgets/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3MDcxMzAzLCJleHAiOjE3NTcxNTc3MDN9.xKGjjL8NDp5rfOi9GbvtUtpKYq7tpDUc12C9n2_O2Y8
 
 
 //******** USERS *******//
