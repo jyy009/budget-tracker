@@ -11,6 +11,11 @@ export const ExpenseProvider = ({ children }) => {
     budget: ""
   });
 
+  const [budgetFormData, setBudgetFormData] = useState({
+    name: "",
+    spending: null,
+  });
+
   const addExpense = (newItem) => {
     setExpenseList((currentItems) => {
       return [...currentItems, newItem];
@@ -24,6 +29,8 @@ export const ExpenseProvider = ({ children }) => {
         expenseList,
         expenseFormData,
         setExpenseFormData,
+        budgetFormData,
+        setBudgetFormData
       }}
     >
       {children}
