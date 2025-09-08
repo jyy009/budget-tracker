@@ -4,6 +4,10 @@ const ExpenseContext = createContext();
 
 export const ExpenseProvider = ({ children }) => {
   const [expenseList, setExpenseList] = useState([]);
+  const [budgetList, setBudgetList ] = useState([])
+
+  const backend_url =
+    import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
 
   const [expenseFormData, setExpenseFormData] = useState({
     description: "",
@@ -11,16 +15,31 @@ export const ExpenseProvider = ({ children }) => {
     budget: "",
   });
 
-  const [budgetFormData, setBudgetFormData] = useState({
-    name: "",
-    max_amount: ""
-  });
-
-  const addExpense = (newItem) => {
+ const addExpense = (newItem) => {
     setExpenseList((currentItems) => {
       return [...currentItems, newItem];
     });
   };
+
+  const [budgetFormData, setBudgetFormData] = useState({
+    name: "",
+    max_amount: "",
+  });
+
+
+  const addBudget = (newItem) => {
+    setBudgetList((prev) => {
+      return [...prev, newItem]
+    })
+  }
+
+  const clearBudgetForm = () => {
+    setBudgetFormData({
+      name: "",
+      max_amount:""
+    })
+  }
+
 
   return (
     <ExpenseContext.Provider
@@ -31,7 +50,10 @@ export const ExpenseProvider = ({ children }) => {
         setExpenseFormData,
         budgetFormData,
         setBudgetFormData,
-        // backend_url,
+        backend_url,
+        addBudget,
+        budgetList,
+        clearBudgetForm
       }}
     >
       {children}

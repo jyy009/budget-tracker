@@ -1,12 +1,17 @@
 // import { useState } from "react";
 import { useExpense } from "../context/ExpenseContext";
 import { Button } from "../atoms/Button";
+import { useEffect } from "react";
 
 export const BudgetForm = () => {
-  const { budgetFormData, setBudgetFormData, addExpense } = useExpense();
-
-  const backend_url =
-    import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+  const {
+    budgetFormData,
+    setBudgetFormData,
+    addBudget,
+    backend_url,
+    budgetList,
+    clearBudgetForm,
+  } = useExpense();
 
   const token =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3MzI3MDc0LCJleHAiOjE3NTc0MTM0NzR9.n75SY3pxVYXPVPtFt_c2thurNE6cxYtJxYdHMp4PnxY";
@@ -43,15 +48,22 @@ export const BudgetForm = () => {
       }
 
       const data = await response.json();
-      addExpense(data);
+      addBudget(data);
+      console.log("data added to db", data);
+      clearBudgetForm()
     } catch (error) {
       console.error("Error adding budget", error);
     }
   };
 
+  useEffect(() => {
+    console.log("budget list:", budgetList);
+  }, [budgetList]);
+
   return (
     <div className="budget-form-container">
       <form onSubmit={handleSubmit} className="add-budget-form">
+
         <div>
           <label htmlFor="name">Description </label>
           <input
@@ -75,8 +87,7 @@ export const BudgetForm = () => {
           />
         </div>
 
-        {/* <Button type="submit" text="Add" /> */}
-        <button type="submit">Add</button>
+        <Button type="submit" text="Add" />
       </form>
     </div>
   );
