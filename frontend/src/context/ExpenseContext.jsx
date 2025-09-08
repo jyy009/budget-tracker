@@ -4,16 +4,16 @@ const ExpenseContext = createContext();
 
 export const ExpenseProvider = ({ children }) => {
   const [expenseList, setExpenseList] = useState([]);
-  
+
   const [expenseFormData, setExpenseFormData] = useState({
     description: "",
     amount: null,
-    budget: ""
+    budget: "",
   });
 
   const [budgetFormData, setBudgetFormData] = useState({
     name: "",
-    spending: null,
+    max_amount: ""
   });
 
   const addExpense = (newItem) => {
@@ -30,7 +30,8 @@ export const ExpenseProvider = ({ children }) => {
         expenseFormData,
         setExpenseFormData,
         budgetFormData,
-        setBudgetFormData
+        setBudgetFormData,
+        // backend_url,
       }}
     >
       {children}

@@ -1,29 +1,53 @@
-import { useState } from "react";
+// import { useState } from "react";
 import { useExpense } from "../context/ExpenseContext";
 import { Button } from "../atoms/Button";
 
 export const BudgetForm = () => {
-  const { budgetFormData, setBudgetFormData } = useExpense();
+  const { budgetFormData, setBudgetFormData, addExpense } = useExpense();
+
+  const backend_url =
+    import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+
+  const token =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3MzI3MDc0LCJleHAiOjE3NTc0MTM0NzR9.n75SY3pxVYXPVPtFt_c2thurNE6cxYtJxYdHMp4PnxY";
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setBudgetFormData((prevData) => ({
       ...prevData,
-      [name]: name === "spending" ? Number(value) : value,
+      [name]: value,
     }));
-
-    console.log("Budget form data:", budgetFormData);
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
+    console.log("Submitting form data:", budgetFormData);
+
+    const dataToSubmit = {
+      ...budgetFormData,
+      max_amount: Number(budgetFormData.max_amount),
+    };
     try {
-      
-    } catch {
+      const response = await fetch(`${backend_url}/budgets`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(dataToSubmit),
+      });
 
+      if (!response.ok) {
+        throw new Error("Error adding budget");
+      }
+
+      const data = await response.json();
+      addExpense(data);
+    } catch (error) {
+      console.error("Error adding budget", error);
     }
-  }
+  };
 
   return (
     <div className="budget-form-container">
@@ -41,17 +65,18 @@ export const BudgetForm = () => {
         </div>
 
         <div>
-          <label htmlFor="spending">Max Spending </label>
+          <label htmlFor="max_amount">Max Spending </label>
           <input
             type="number"
-            name="spending"
-            value={budgetFormData.spending}
+            name="max_amount"
+            value={budgetFormData.max_amount}
             onChange={handleInputChange}
             placeholder="Max spending amount..."
           />
         </div>
 
-        <Button type="submit" text="Add" />
+        {/* <Button type="submit" text="Add" /> */}
+        <button type="submit">Add</button>
       </form>
     </div>
   );
