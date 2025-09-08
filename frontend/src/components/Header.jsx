@@ -12,14 +12,27 @@ export const Header = () => {
   const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false);
   const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
 
+  const openExpenseModal = () => {
+    setIsExpenseModalOpen(true);
+    setIsBudgetModalOpen(false); 
+  };
+
+  const openBudgetModal = () => {
+    setIsBudgetModalOpen(true);
+    setIsExpenseModalOpen(false); 
+  };
+
+  // const closeExpenseModal = () => setIsExpenseModalOpen(false);
+  // const closeBudgetModal = () => setIsBudgetModalOpen(false);
+
   return (
     <>
       <header>
         <Title text="Budget Tracker" />
       </header>
 
-      <Button text="Add Budget" onClick={() => setIsBudgetModalOpen(true)} />
-      <Button text="Add Expense" onClick={() => setIsExpenseModalOpen(true)} />
+      <Button text="Add Budget" onClick={openBudgetModal} />
+      <Button text="Add Expense" onClick={openExpenseModal} />
 
       {/* Modal for Expenses */}
       <Modal
