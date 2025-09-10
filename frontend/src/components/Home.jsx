@@ -39,7 +39,7 @@ export const Home = () => {
         className="expense-modal-content"
         overlayClassName="expense-modal-overlay"
       >
-        <h2>New Expense</h2>
+        <h2>Add Expense</h2>
         <ExpenseForm onRequestClose={() => setIsExpenseModalOpen(false)} />
 
         <Button text="Close" onClick={() => setIsExpenseModalOpen(false)} />

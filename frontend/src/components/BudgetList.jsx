@@ -8,10 +8,12 @@ export const BudgetList = () => {
   const { budgetList, fetchBudgets, loading } = useExpense();
   const [openBudgetId, setOpenBudgetId] = useState(null);
 
-
   useEffect(() => {
     fetchBudgets();
   }, [fetchBudgets]);
+
+  const openExpenseModal = (budgetId) => setOpenBudgetId(budgetId);
+  const closeExpenseModal = () => setOpenBudgetId(null);
 
   return (
     <>
@@ -26,8 +28,24 @@ export const BudgetList = () => {
               <li key={budget.id}>
                 <p>{budget.name}</p>
                 <p>{budget.max_amount}</p>
+                <Button
+                  onClick={() => openExpenseModal(budget.id)}
+                  text="Add expense"
+                />
+
+                <Modal
+                  isOpen={openBudgetId === budget.id}
+                  onRequestClose={closeExpenseModal}
+                >
+                  <h2>Add Expense</h2>
+
+                  <ExpenseForm
+                    budgetId={budget.id}
+                    onClose={closeExpenseModal}
+                  />
+                  <Button text="Close" onClick={closeExpenseModal} />
+                </Modal>
               </li>
-              
             );
           })}
         </ul>
