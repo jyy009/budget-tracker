@@ -22,8 +22,6 @@ export const Header = () => {
     setIsExpenseModalOpen(false); 
   };
 
-  // const closeExpenseModal = () => setIsExpenseModalOpen(false);
-  // const closeBudgetModal = () => setIsBudgetModalOpen(false);
 
   return (
     <>

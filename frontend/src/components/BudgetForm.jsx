@@ -14,7 +14,7 @@ export const BudgetForm = () => {
   } = useExpense();
 
   const token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3MzI3MDc0LCJleHAiOjE3NTc0MTM0NzR9.n75SY3pxVYXPVPtFt_c2thurNE6cxYtJxYdHMp4PnxY";
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3NDM2NjMzLCJleHAiOjE3NTc1MjMwMzN9.Q8iJO78zwo-bpe93TtlQWq-onCa12uv4_OidS0YJn1Q";
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
