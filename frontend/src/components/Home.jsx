@@ -5,29 +5,27 @@ import { useState } from "react";
 import { ExpenseForm } from "./ExpenseForm";
 // import { useExpense } from "../context/ExpenseContext";
 import { BudgetForm } from "./BudgetForm";
+import { Navbar } from "./Navbar";
 
 Modal.setAppElement("#root");
 
-export const Header = () => {
+export const Home = () => {
   const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false);
   const [isBudgetModalOpen, setIsBudgetModalOpen] = useState(false);
 
   const openExpenseModal = () => {
     setIsExpenseModalOpen(true);
-    setIsBudgetModalOpen(false); 
+    setIsBudgetModalOpen(false);
   };
 
   const openBudgetModal = () => {
     setIsBudgetModalOpen(true);
-    setIsExpenseModalOpen(false); 
+    setIsExpenseModalOpen(false);
   };
-
 
   return (
     <>
-      <header>
-        <Title text="Budget Tracker" />
-      </header>
+      <Navbar />
 
       <Button text="Add Budget" onClick={openBudgetModal} />
       <Button text="Add Expense" onClick={openExpenseModal} />

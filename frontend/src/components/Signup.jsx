@@ -25,6 +25,7 @@ export const SignUp = () => {
 
 
   return (
+  
     <form onSubmit={handleSubmit}>
 
       <h2>Sign Up</h2>
