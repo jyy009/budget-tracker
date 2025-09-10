@@ -6,6 +6,7 @@ import { ExpenseForm } from "./ExpenseForm";
 // import { useExpense } from "../context/ExpenseContext";
 import { BudgetForm } from "./BudgetForm";
 import { Navbar } from "./Navbar";
+import { BudgetList } from "./BudgetList";
 
 Modal.setAppElement("#root");
 
@@ -57,6 +58,8 @@ export const Home = () => {
 
         <Button text="Close" onClick={() => setIsBudgetModalOpen(false)} />
       </Modal>
+
+      <BudgetList />
     </>
   );
 };

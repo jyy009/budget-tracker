@@ -2,6 +2,7 @@
 import { useExpense } from "../context/ExpenseContext";
 import { Button } from "../atoms/Button";
 import { useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
 
 export const BudgetForm = () => {
   const {
@@ -13,8 +14,7 @@ export const BudgetForm = () => {
     clearBudgetForm,
   } = useExpense();
 
-  const token =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJrb2JpIiwiaWF0IjoxNzU3NDM2NjMzLCJleHAiOjE3NTc1MjMwMzN9.Q8iJO78zwo-bpe93TtlQWq-onCa12uv4_OidS0YJn1Q";
+  const { token } = useAuth();
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -33,6 +33,9 @@ export const BudgetForm = () => {
       ...budgetFormData,
       max_amount: Number(budgetFormData.max_amount),
     };
+
+    if (!token) 
+    console.log("Token:", token);
     try {
       const response = await fetch(`${backend_url}/budgets`, {
         method: "POST",
@@ -50,7 +53,7 @@ export const BudgetForm = () => {
       const data = await response.json();
       addBudget(data);
       console.log("data added to db", data);
-      clearBudgetForm()
+      clearBudgetForm();
     } catch (error) {
       console.error("Error adding budget", error);
     }
@@ -63,7 +66,6 @@ export const BudgetForm = () => {
   return (
     <div className="budget-form-container">
       <form onSubmit={handleSubmit} className="add-budget-form">
-
         <div>
           <label htmlFor="name">Description </label>
           <input

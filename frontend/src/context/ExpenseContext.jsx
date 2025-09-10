@@ -1,10 +1,13 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useCallback } from "react";
+import { useAuth } from "./AuthContext";
 
 const ExpenseContext = createContext();
 
 export const ExpenseProvider = ({ children }) => {
   const [expenseList, setExpenseList] = useState([]);
   const [budgetList, setBudgetList] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { token } = useAuth();
 
   const backend_url =
     import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
@@ -39,6 +42,30 @@ export const ExpenseProvider = ({ children }) => {
     });
   };
 
+  const fetchBudgets = useCallback(async () => {
+    try {
+      const response = await fetch(`${backend_url}/budgets`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch budgets");
+      }
+
+      const data = await response.json();
+      setBudgetList(data.budgets);
+      console.log("Fetched budget data:", data);
+    } catch (error) {
+      console.error("Error fetching projects:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, [token, backend_url])
+
   return (
     <ExpenseContext.Provider
       value={{
@@ -52,6 +79,8 @@ export const ExpenseProvider = ({ children }) => {
         addBudget,
         budgetList,
         clearBudgetForm,
+        fetchBudgets,
+        loading,
       }}
     >
       {children}

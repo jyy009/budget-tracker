@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useExpense } from "../context/ExpenseContext";
@@ -21,6 +21,7 @@ export function Login() {
     });
 
     const data = await res.json();
+    console.log("Token from server:", data.token); // Verify token exists here
 
     if (res.ok && data.token) {
       login(data.token);
