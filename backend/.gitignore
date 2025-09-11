@@ -34,4 +34,7 @@ coverage/
 *.sublime-workspace
 *.sublime-project
 
+budget.db
+query.sql
+request.http
 

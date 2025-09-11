@@ -12,26 +12,21 @@ router.get("/", verifyToken, (req, res) => {
   const userId = req.user.id;
   let data = { budgets: [] };
 
-  try {
-    db.all(sql, [userId], (err, rows) => {
-      if (err) {
-        return res.status(500).json({ error: err.message });
-      }
-      rows.forEach((row) => {
-        data.budgets.push({
-          id: row.id,
-          name: row.name,
-          max_amount: row.max_amount,
-        });
+  db.all(sql, [userId], (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    rows.forEach((row) => {
+      data.budgets.push({
+        id: row.id,
+        name: row.name,
+        max_amount: row.max_amount,
+        user_id: row.user_id,
       });
-      let content = JSON.stringify(data);
-      res.send(content);
     });
-  } catch (err) {
-    console.log(err.message);
-    res.status(467);
-    res.send(`{"code": 467}, "status": "${err.message}"`);
-  }
+    let content = JSON.stringify(data);
+    res.send(content);
+  });
 });
 
 router.post("/", verifyToken, (req, res) => {
@@ -50,7 +45,14 @@ router.post("/", verifyToken, (req, res) => {
         newId = this.lastID; //built in. gives the auto increment integer
         res.status(201);
 
-        let data = { status: 201, message: `budget ${newId} saved` };
+        let data = {
+          // status: 201,
+          // message: `budget ${newId} saved by user ID: ${req.user.id}}`,
+          id: newId,
+          name: req.body.name,
+          max_amount: req.body.max_amount,
+          user_id: req.user.id,
+        };
         let content = JSON.stringify(data);
         res.send(content);
       }
