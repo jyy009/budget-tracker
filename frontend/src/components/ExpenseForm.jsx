@@ -1,16 +1,62 @@
 import { Button } from "../atoms/Button";
-import { useState } from "react";
+// import { useState } from "react";
 import { useExpense } from "../context/ExpenseContext";
+import { useAuth } from "../context/AuthContext";
 
 export const ExpenseForm = () => {
-  const [newItem, setNewItem] = useState("");
-  const { addExpense, expenseFormData } = useExpense();
+  const {
+    addExpense,
+    expenseFormData,
+    setExpenseFormData,
+    budgetList,
+    backend_url,
+    clearExpenseForm,
+  } = useExpense();
 
-  const handleSubmit = (e) => {
+  const { token } = useAuth();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (newItem === "") return;
-    addExpense(newItem);
-    setNewItem("");
+
+    console.log("Submitting expense data:", expenseFormData);
+
+    const dataToSubmit = {
+      ...expenseFormData,
+      amount: Number(expenseFormData.amount),
+      budget_id: Number(expenseFormData.budget_id),
+    };
+
+    if (!token) console.log("Token:", token);
+
+    try {
+      const response = await fetch(`${backend_url}/expenses`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(dataToSubmit),
+      });
+
+      if (!response.ok) throw new Error("Error adding expense");
+
+      const data = await response.json();
+      addExpense(data);
+      console.log("expense data added to db:", data);
+      clearExpenseForm();
+    } catch (error) {
+      console.error("Error adding budget", error);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setExpenseFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    console.log("expense data:", expenseFormData);
   };
 
   return (
@@ -23,7 +69,7 @@ export const ExpenseForm = () => {
             type="text"
             name="description"
             value={expenseFormData.description}
-            onChange={(event) => setNewItem(event.target.value)}
+            onChange={handleInputChange}
             placeholder="Add new expense..."
           />
         </div>
@@ -31,10 +77,11 @@ export const ExpenseForm = () => {
         <div>
           <label htmlFor="amount">Amount </label>
           <input
+            id="amount"
             type="number"
             name="amount"
             value={expenseFormData.amount}
-            onChange={(event) => setNewItem(event.target.value)}
+            onChange={handleInputChange}
             placeholder="Add new expense..."
           />
         </div>
@@ -42,27 +89,27 @@ export const ExpenseForm = () => {
         <div>
           <label htmlFor="budget-select">Budget</label>
           <select
-            name="budget"
+            name="budget_id"
             id="budget-select"
-            onChange={null}
-            value={expenseFormData.budget}
+            onChange={handleInputChange}
+            value={expenseFormData.budget_id}
             // onFocus={() => setTaskFormSubmitted("")}
           >
             <option value="" disabled>
               Select a budget
             </option>
             <option value="test project">Test project</option>
-            {/* {projectList.map((proj) => {
+            {budgetList.map((budget) => {
               return (
-                <option key={proj._id} value={proj.name}>
-                  {proj.name}
+                <option key={budget.id} value={budget.id}>
+                  {budget.name}
                 </option>
               );
-            })} */}
+            })}
           </select>
         </div>
 
-        <Button text="Add" />
+        <Button type="submit" text="Add" />
       </form>
     </div>
   );

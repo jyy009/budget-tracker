@@ -14,8 +14,8 @@ export const ExpenseProvider = ({ children }) => {
 
   const [expenseFormData, setExpenseFormData] = useState({
     description: "",
-    amount: null,
-    budget: "",
+    amount: "",
+    budget_id: "",
   });
 
   const addExpense = (newItem) => {
@@ -24,6 +24,13 @@ export const ExpenseProvider = ({ children }) => {
     });
   };
 
+  const clearExpenseForm =() => {
+    setExpenseFormData({
+      description: "",
+      amount: "",
+      budget_id: "",
+    });
+  }
   const [budgetFormData, setBudgetFormData] = useState({
     name: "",
     max_amount: "",
@@ -81,6 +88,7 @@ export const ExpenseProvider = ({ children }) => {
         clearBudgetForm,
         fetchBudgets,
         loading,
+        clearExpenseForm
       }}
     >
       {children}

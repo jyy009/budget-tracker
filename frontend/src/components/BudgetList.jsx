@@ -41,7 +41,7 @@ export const BudgetList = () => {
 
                   <ExpenseForm
                     budgetId={budget.id}
-                    onClose={closeExpenseModal}
+                    onRequestClose={closeExpenseModal}
                   />
                   <Button text="Close" onClick={closeExpenseModal} />
                 </Modal>

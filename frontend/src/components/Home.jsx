@@ -51,7 +51,7 @@ export const Home = () => {
         onRequestClose={() => setIsBudgetModalOpen(false)}
         // contentLabel="Add New Expense"
         className="budget-modal-content"
-        overlayClassName="budget-modal-overlay"
+        // overlayClassName="budget-modal-overlay"
       >
         <h2>New Budget</h2>
         <BudgetForm onRequestClose={() => setIsBudgetModalOpen(false)} />
