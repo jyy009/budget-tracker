@@ -4,6 +4,7 @@ import Modal from "react-modal";
 import { ExpenseForm } from "./ExpenseForm";
 import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
+import { AddExpenseModal } from "./AddExpenseModal";
 
 export const BudgetList = () => {
   const { budgetList, fetchBudgets, loading, backend_url } = useExpense();
@@ -75,19 +76,13 @@ export const BudgetList = () => {
                 />
 
                 {/* Modal for adding expenses */}
-                <Modal
+                <AddExpenseModal
                   isOpen={openBudgetId === budget.id}
                   onRequestClose={closeAddExpenseModal}
-                >
-                  <h2>Add Expense</h2>
-
-                  <ExpenseForm
-                    budgetId={budget.id}
-                    onRequestClose={closeAddExpenseModal}
-                  />
-                  <Button text="Close" onClick={closeAddExpenseModal} />
-                </Modal>
-
+                  budgetId={budget.id}
+                  onClick={closeAddExpenseModal}
+                />
+                
                 {/* Modal for viewing expenses */}
                 <Modal
                   isOpen={openViewExpenseModalId}
