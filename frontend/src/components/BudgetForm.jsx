@@ -36,6 +36,7 @@ export const BudgetForm = () => {
 
     if (!token) 
     console.log("Token:", token);
+  
     try {
       const response = await fetch(`${backend_url}/budgets`, {
         method: "POST",
