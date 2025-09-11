@@ -1,0 +1,116 @@
+import { Button } from "../atoms/Button";
+// import { useState } from "react";
+import { useExpense } from "../context/ExpenseContext";
+import { useAuth } from "../context/AuthContext";
+
+export const ExpenseForm = () => {
+  const {
+    addExpense,
+    expenseFormData,
+    setExpenseFormData,
+    budgetList,
+    backend_url,
+    clearExpenseForm,
+  } = useExpense();
+
+  const { token } = useAuth();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    console.log("Submitting expense data:", expenseFormData);
+
+    const dataToSubmit = {
+      ...expenseFormData,
+      amount: Number(expenseFormData.amount),
+      budget_id: Number(expenseFormData.budget_id),
+    };
+
+    if (!token) console.log("Token:", token);
+
+    try {
+      const response = await fetch(`${backend_url}/expenses`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(dataToSubmit),
+      });
+
+      if (!response.ok) throw new Error("Error adding expense");
+
+      const data = await response.json();
+      addExpense(data);
+      console.log("expense data added to db:", data);
+      clearExpenseForm();
+    } catch (error) {
+      console.error("Error adding budget", error);
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setExpenseFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    console.log("expense data:", expenseFormData);
+  };
+
+  return (
+    <div className="expense-form-container">
+      <form onSubmit={handleSubmit} className="add-expense-form">
+        <div>
+          <label htmlFor="description">Description </label>
+          <input
+            id="description"
+            type="text"
+            name="description"
+            value={expenseFormData.description}
+            onChange={handleInputChange}
+            placeholder="Add new expense..."
+          />
+        </div>
+
+        <div>
+          <label htmlFor="amount">Amount </label>
+          <input
+            id="amount"
+            type="number"
+            name="amount"
+            value={expenseFormData.amount}
+            onChange={handleInputChange}
+            placeholder="Add new expense..."
+          />
+        </div>
+
+        <div>
+          <label htmlFor="budget-select">Budget</label>
+          <select
+            name="budget_id"
+            id="budget-select"
+            onChange={handleInputChange}
+            value={expenseFormData.budget_id}
+            // onFocus={() => setTaskFormSubmitted("")}
+          >
+            <option value="" disabled>
+              Select a budget
+            </option>
+            <option value="test project">Test project</option>
+            {budgetList.map((budget) => {
+              return (
+                <option key={budget.id} value={budget.id}>
+                  {budget.name}
+                </option>
+              );
+            })}
+          </select>
+        </div>
+
+        <Button type="submit" text="Add" />
+      </form>
+    </div>
+  );
+};

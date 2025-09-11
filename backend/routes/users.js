@@ -42,6 +42,7 @@ router.post("/register", (req, res) => {
     if (err) {
       return res.status(400).json({ error: "Username already exists" });
     }
+  
     res.status(201).json({ message: "User registered", userId: this.lastID });
   });
 });
