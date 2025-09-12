@@ -6,7 +6,7 @@ export const AddBudgetModal = ({
   isOpen,
   onRequestClose,
   className,
-  // onClick,
+  onClick,
 }) => {
   return (
     <Modal
@@ -17,7 +17,7 @@ export const AddBudgetModal = ({
       <h2>New Budget</h2>
       <BudgetForm />
 
-      <Button text="Close" onClick={onRequestClose} />
+      <Button text="Close" onClick={onClick} />
     </Modal>
   );
 };

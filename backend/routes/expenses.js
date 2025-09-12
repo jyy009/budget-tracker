@@ -89,24 +89,27 @@ router.post("/", verifyToken, (req, res) => {
   }
 });
 
-router.delete("/:id", verifyToken, (req, res) => {
+router.delete("/:expenseId", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
   const sql = "delete from expenses where id = ? and user_id = ?";
 
-  try {
-    db.run(sql, [req.params.id, req.user.id], function (err) {
-      if (err) throw err;
-      res.status(500);
-
-      let data = { status: 200, message: `budget ${req.params.id} deleted` };
-      let content = JSON.stringify(data);
-      res.send(content);
-    });
-  } catch (err) {
-    console.log(err.message);
-    res.status(500);
-    res.send(`{"code": 500}, "status": "${err.message}"`);
+  const expenseId = req.params.expenseId;
+  if (!expenseId) {
+    return res.status(400).json({ error: "Missing expense ID" });
   }
+
+  db.run(sql, [expenseId, req.user.id], function (err) {
+    if (err) {
+      return res.status(500).json({ error: "Database error during delete" });
+    }
+
+    if (this.changes === 0) {
+      return res
+        .status(404)
+        .json({ error: "Expense not found or unauthorized" });
+    }
+    res.json({ status: 200, message: `expense ${expenseId} deleted` });
+  });
 });
 
 export default router;

@@ -30,7 +30,7 @@ export const Home = () => {
       <Button text="Add Budget" onClick={openBudgetModal} />
       <Button text="Add Expense" onClick={openExpenseModal} />
 
-      {/* Modal for Expenses */}
+      {/* Modal for adding Expenses */}
       <AddExpenseModal
         isOpen={isExpenseModalOpen}
         onRequestClose={() => setIsExpenseModalOpen(false)}
@@ -38,19 +38,8 @@ export const Home = () => {
         onClick={() => setIsExpenseModalOpen(false)}
       />
 
-      {/* Modal for Budgets */}
-      {/* <Modal
-        isOpen={isBudgetModalOpen}
-        onRequestClose={() => setIsBudgetModalOpen(false)}
-        // contentLabel="Add New Expense"
-        className="budget-modal-content"
-        // overlayClassName="budget-modal-overlay"
-      >
-        <h2>New Budget</h2>
-        <BudgetForm onRequestClose={() => setIsBudgetModalOpen(false)} />
+      {/* Modal for adding Budgets */}
 
-        <Button text="Close" onClick={() => setIsBudgetModalOpen(false)} />
-      </Modal> */}
       <AddBudgetModal
         isOpen={isBudgetModalOpen}
         onRequestClose={() => setIsBudgetModalOpen(false)}

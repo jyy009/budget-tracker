@@ -5,6 +5,8 @@ const ExpenseContext = createContext();
 
 export const ExpenseProvider = ({ children }) => {
   const [expenseList, setExpenseList] = useState([]);
+  const [viewExpenseList, setViewExpenseList] = useState([]);
+
   const [budgetList, setBudgetList] = useState([]);
   const [loading, setLoading] = useState(true);
   const { token } = useAuth();
@@ -24,13 +26,35 @@ export const ExpenseProvider = ({ children }) => {
     });
   };
 
-  const clearExpenseForm =() => {
+  const clearExpenseForm = () => {
     setExpenseFormData({
       description: "",
       amount: "",
       budget_id: "",
     });
-  }
+  };
+
+  const deleteExpense = async (expenseId) => {
+    try {
+      const response = await fetch(`${backend_url}/expenses/${expenseId}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) throw new Error("Error deleting expense");
+
+      setExpenseList((prev) => prev.filter((exp) => exp.id !== expenseId));
+      setViewExpenseList((prev) => prev.filter((exp) => exp.id !== expenseId));
+    } catch (error) {
+      console.error("Error deleting expense", error);
+    } finally {
+      console.log("current expense list:", expenseList);
+    }
+  };
+
   const [budgetFormData, setBudgetFormData] = useState({
     name: "",
     max_amount: "",
@@ -71,7 +95,7 @@ export const ExpenseProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
-  }, [token, backend_url])
+  }, [token, backend_url]);
 
   return (
     <ExpenseContext.Provider
@@ -88,7 +112,10 @@ export const ExpenseProvider = ({ children }) => {
         clearBudgetForm,
         fetchBudgets,
         loading,
-        clearExpenseForm
+        clearExpenseForm,
+        deleteExpense,
+        viewExpenseList,
+        setViewExpenseList,
       }}
     >
       {children}

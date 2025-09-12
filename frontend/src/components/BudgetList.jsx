@@ -8,11 +8,17 @@ import { AddExpenseModal } from "./AddExpenseModal";
 import { ViewExpenseModal } from "./ViewExpenseModal";
 
 export const BudgetList = () => {
-  const { budgetList, fetchBudgets, loading, backend_url } = useExpense();
+  const {
+    budgetList,
+    fetchBudgets,
+    loading,
+    backend_url,
+    viewExpenseList,
+    setViewExpenseList,
+  } = useExpense();
   const { token } = useAuth();
   const [openBudgetId, setOpenBudgetId] = useState(null);
   const [openViewExpenseModalId, setOpenViewExpenseModalId] = useState(null);
-  const [viewExpenseList, setViewExpenseList] = useState([]);
   const [loadingExpenses, setLoadingExpenses] = useState(false);
 
   useEffect(() => {
@@ -75,27 +81,29 @@ export const BudgetList = () => {
                   onClick={() => openAddExpenseModal(budget.id)}
                   text="Add expense"
                 />
-
-                {/* Modal for adding expenses */}
-                <AddExpenseModal
-                  isOpen={openBudgetId === budget.id}
-                  onRequestClose={closeAddExpenseModal}
-                  budgetId={budget.id}
-                  onClick={closeAddExpenseModal}
-                />
-
-                {/* Modal for viewing expenses */}
-                <ViewExpenseModal isOpen={openViewExpenseModalId} onRequestClose={closeViewExpensesModal}
-                budgetName={budget.name}
-                loading={loadingExpenses}
-                expenses={viewExpenseList}
-                onClick={closeViewExpensesModal}
-                />
-              
               </li>
             );
           })}
         </ul>
+
+        {/* Modal for adding expenses */}
+        <AddExpenseModal
+          isOpen={openBudgetId !== null}
+          onRequestClose={closeAddExpenseModal}
+          budgetId={openBudgetId}
+          onClick={closeAddExpenseModal}
+        />
+
+        <ViewExpenseModal
+          isOpen={openViewExpenseModalId}
+          onRequestClose={closeViewExpensesModal}
+          budgetName={
+            budgetList.find((b) => b.id === openViewExpenseModalId)?.name
+          }
+          loading={loadingExpenses}
+          expenses={viewExpenseList}
+          handleClose={closeViewExpensesModal}
+        />
       </section>
     </>
   );
