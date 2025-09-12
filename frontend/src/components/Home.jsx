@@ -1,13 +1,12 @@
-import { Title } from "../atoms/Title";
 import { Button } from "../atoms/Button";
 import Modal from "react-modal";
 import { useState } from "react";
 import { ExpenseForm } from "./ExpenseForm";
-// import { useExpense } from "../context/ExpenseContext";
+import { AddExpenseModal } from "./AddExpenseModal";
 import { BudgetForm } from "./BudgetForm";
 import { Navbar } from "./Navbar";
 import { BudgetList } from "./BudgetList";
-
+import { AddBudgetModal } from "./AddBudgetModal";
 Modal.setAppElement("#root");
 
 export const Home = () => {
@@ -31,33 +30,22 @@ export const Home = () => {
       <Button text="Add Budget" onClick={openBudgetModal} />
       <Button text="Add Expense" onClick={openExpenseModal} />
 
-      {/* Modal for Expenses */}
-      <Modal
+      {/* Modal for adding Expenses */}
+      <AddExpenseModal
         isOpen={isExpenseModalOpen}
         onRequestClose={() => setIsExpenseModalOpen(false)}
-        // contentLabel="Add New Expense"
-        className="expense-modal-content"
-        overlayClassName="expense-modal-overlay"
-      >
-        <h2>Add Expense</h2>
-        <ExpenseForm onRequestClose={() => setIsExpenseModalOpen(false)} />
+        className="expenseModalContent"
+        onClick={() => setIsExpenseModalOpen(false)}
+      />
 
-        <Button text="Close" onClick={() => setIsExpenseModalOpen(false)} />
-      </Modal>
+      {/* Modal for adding Budgets */}
 
-      {/* Modal for Budgets */}
-      <Modal
+      <AddBudgetModal
         isOpen={isBudgetModalOpen}
         onRequestClose={() => setIsBudgetModalOpen(false)}
-        // contentLabel="Add New Expense"
-        className="budget-modal-content"
-        // overlayClassName="budget-modal-overlay"
-      >
-        <h2>New Budget</h2>
-        <BudgetForm onRequestClose={() => setIsBudgetModalOpen(false)} />
-
-        <Button text="Close" onClick={() => setIsBudgetModalOpen(false)} />
-      </Modal>
+        className={"budgetModalContent"}
+        onClick={() => setIsBudgetModalOpen(false)}
+      />
 
       <BudgetList />
     </>

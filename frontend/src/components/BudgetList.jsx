@@ -4,13 +4,21 @@ import Modal from "react-modal";
 import { ExpenseForm } from "./ExpenseForm";
 import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
+import { AddExpenseModal } from "./AddExpenseModal";
+import { ViewExpenseModal } from "./ViewExpenseModal";
 
 export const BudgetList = () => {
-  const { budgetList, fetchBudgets, loading, backend_url } = useExpense();
+  const {
+    budgetList,
+    fetchBudgets,
+    loading,
+    backend_url,
+    viewExpenseList,
+    setViewExpenseList,
+  } = useExpense();
   const { token } = useAuth();
   const [openBudgetId, setOpenBudgetId] = useState(null);
   const [openViewExpenseModalId, setOpenViewExpenseModalId] = useState(null);
-  const [viewExpenseList, setViewExpenseList] = useState([]);
   const [loadingExpenses, setLoadingExpenses] = useState(false);
 
   useEffect(() => {
@@ -73,45 +81,29 @@ export const BudgetList = () => {
                   onClick={() => openAddExpenseModal(budget.id)}
                   text="Add expense"
                 />
-
-                {/* Modal for adding expenses */}
-                <Modal
-                  isOpen={openBudgetId === budget.id}
-                  onRequestClose={closeAddExpenseModal}
-                >
-                  <h2>Add Expense</h2>
-
-                  <ExpenseForm
-                    budgetId={budget.id}
-                    onRequestClose={closeAddExpenseModal}
-                  />
-                  <Button text="Close" onClick={closeAddExpenseModal} />
-                </Modal>
-
-                {/* Modal for viewing expenses */}
-                <Modal
-                  isOpen={openViewExpenseModalId}
-                  onRequestClose={closeViewExpensesModal}
-                >
-                  <h2>Expenses- {budget.name}</h2>
-                  {loadingExpenses && <p>Loading expenses...</p>}
-                  {!loadingExpenses && viewExpenseList.length === 0 && (
-                    <p>No expenses</p>
-                  )}
-                  <ul>
-                    {viewExpenseList.map((exp) => (
-                      <li key={exp.id}>
-                        {exp.description} - {exp.amount}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Button text="Close" onClick={closeViewExpensesModal} />
-                </Modal>
               </li>
             );
           })}
         </ul>
+
+        {/* Modal for adding expenses */}
+        <AddExpenseModal
+          isOpen={openBudgetId !== null}
+          onRequestClose={closeAddExpenseModal}
+          budgetId={openBudgetId}
+          onClick={closeAddExpenseModal}
+        />
+
+        <ViewExpenseModal
+          isOpen={openViewExpenseModalId}
+          onRequestClose={closeViewExpensesModal}
+          budgetName={
+            budgetList.find((b) => b.id === openViewExpenseModalId)?.name
+          }
+          loading={loadingExpenses}
+          expenses={viewExpenseList}
+          handleClose={closeViewExpensesModal}
+        />
       </section>
     </>
   );
