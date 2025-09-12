@@ -5,6 +5,7 @@ import { ExpenseForm } from "./ExpenseForm";
 import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
 import { AddExpenseModal } from "./AddExpenseModal";
+import { ViewExpenseModal } from "./ViewExpenseModal";
 
 export const BudgetList = () => {
   const { budgetList, fetchBudgets, loading, backend_url } = useExpense();
@@ -82,27 +83,15 @@ export const BudgetList = () => {
                   budgetId={budget.id}
                   onClick={closeAddExpenseModal}
                 />
-                
-                {/* Modal for viewing expenses */}
-                <Modal
-                  isOpen={openViewExpenseModalId}
-                  onRequestClose={closeViewExpensesModal}
-                >
-                  <h2>Expenses- {budget.name}</h2>
-                  {loadingExpenses && <p>Loading expenses...</p>}
-                  {!loadingExpenses && viewExpenseList.length === 0 && (
-                    <p>No expenses</p>
-                  )}
-                  <ul>
-                    {viewExpenseList.map((exp) => (
-                      <li key={exp.id}>
-                        {exp.description} - {exp.amount}
-                      </li>
-                    ))}
-                  </ul>
 
-                  <Button text="Close" onClick={closeViewExpensesModal} />
-                </Modal>
+                {/* Modal for viewing expenses */}
+                <ViewExpenseModal isOpen={openViewExpenseModalId} onRequestClose={closeViewExpensesModal}
+                budgetName={budget.name}
+                loading={loadingExpenses}
+                expenses={viewExpenseList}
+                onClick={closeViewExpensesModal}
+                />
+              
               </li>
             );
           })}
