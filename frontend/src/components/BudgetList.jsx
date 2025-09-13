@@ -62,10 +62,12 @@ export const BudgetList = () => {
 
   return (
     <>
-      {loading && <p>loading...</p>}
+      {loading && <p className="text-center text-gray-700">loading...</p>}
 
-      <section>
-        {budgetList.length === 0 && !loading && <p>You have no budgets!</p>}
+      <section className="max-w-sm mx-auto mt-8 font-[urbanist] space-y-6">
+        {budgetList.length === 0 && !loading && (
+          <p className="text-center text-gray-700">You have no budgets!</p>
+        )}
 
         <ul>
           {budgetList.map((budget) => {

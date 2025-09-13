@@ -61,9 +61,14 @@ export const ExpenseForm = () => {
 
   return (
     <div className="expense-form-container">
-      <form onSubmit={handleSubmit} className="add-expense-form">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
         <div>
-          <label htmlFor="description">Description </label>
+          <label
+            htmlFor="description"
+            className="block mb-1 font-medium text-gray-700"
+          >
+            Description{" "}
+          </label>
           <input
             id="description"
             type="text"
@@ -71,11 +76,17 @@ export const ExpenseForm = () => {
             value={expenseFormData.description}
             onChange={handleInputChange}
             placeholder="Add new expense..."
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
         </div>
 
         <div>
-          <label htmlFor="amount">Amount </label>
+          <label
+            htmlFor="amount"
+            className="block mb-1 font-medium text-gray-700"
+          >
+            Amount{" "}
+          </label>
           <input
             id="amount"
             type="number"
@@ -83,17 +94,24 @@ export const ExpenseForm = () => {
             value={expenseFormData.amount}
             onChange={handleInputChange}
             placeholder="Add new expense..."
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
         </div>
 
         <div>
-          <label htmlFor="budget-select">Budget</label>
+          <label
+            htmlFor="budget-select"
+            className="block mb-1 font-medium text-gray-700"
+          >
+            Budget
+          </label>
           <select
             name="budget_id"
             id="budget-select"
             onChange={handleInputChange}
             value={expenseFormData.budget_id}
             // onFocus={() => setTaskFormSubmitted("")}
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           >
             <option value="" disabled>
               Select a budget

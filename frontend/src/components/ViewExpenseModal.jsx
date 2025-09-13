@@ -13,28 +13,6 @@ export const ViewExpenseModal = ({
 }) => {
   const { deleteExpense } = useExpense();
 
-  // const { token } = useAuth();
-
-  // const deleteExpense = async (expenseId) => {
-  //   try {
-  //     const response = await fetch(`${backend_url}/expenses/${expenseId}`, {
-  //       method: "DELETE",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //         Authorization: `Bearer ${token}`,
-  //       },
-  //     });
-
-  //     if (!response.ok) throw new Error("Failed to delete expense");
-
-  //     setExpenseList((prev) => {
-  //       prev.filter((exp) => exp.id === expenseId);
-  //     });
-  //   } catch (error) {
-  //     console.error("Error deleting expense", error);
-  //   }
-  // };
-
   return (
     <Modal isOpen={isOpen} onRequestClose={onRequestClose}>
       <h2>Expenses - {budgetName}</h2>
