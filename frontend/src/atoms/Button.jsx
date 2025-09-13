@@ -3,7 +3,6 @@ export const Button = ({ text, onClick, type, section }) => {
     <button
       onClick={onClick}
       type={type}
-   
       className={`${
         section
           ? section

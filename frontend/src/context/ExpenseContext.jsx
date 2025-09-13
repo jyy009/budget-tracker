@@ -66,6 +66,27 @@ export const ExpenseProvider = ({ children }) => {
     });
   };
 
+  const deleteBudget = async (budgetId) => {
+    try {
+      const response = await fetch(`${backend_url}/budgets/${budgetId}`, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) throw new Error("Error deleting expense");
+
+      setBudgetList((prev) => prev.filter((budget) => budget.id !== budgetId));
+
+    } catch (error) {
+      console.error("Error deleting expense", error);
+    } finally {
+      console.log("current budget list:", budgetList);
+    }
+  };
+
   const clearBudgetForm = () => {
     setBudgetFormData({
       name: "",
@@ -116,6 +137,7 @@ export const ExpenseProvider = ({ children }) => {
         deleteExpense,
         viewExpenseList,
         setViewExpenseList,
+        deleteBudget,
       }}
     >
       {children}

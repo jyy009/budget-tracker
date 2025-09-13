@@ -6,6 +6,7 @@ import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
 import { AddExpenseModal } from "./AddExpenseModal";
 import { ViewExpenseModal } from "./ViewExpenseModal";
+import { FaTrash } from "react-icons/fa";
 
 export const BudgetList = () => {
   const {
@@ -15,6 +16,7 @@ export const BudgetList = () => {
     backend_url,
     viewExpenseList,
     setViewExpenseList,
+    deleteBudget
   } = useExpense();
   const { token } = useAuth();
   const [openBudgetId, setOpenBudgetId] = useState(null);
@@ -77,9 +79,18 @@ export const BudgetList = () => {
                 className="bg-white rounded-lg shadow-md p-4 flex flex-col gap-3"
               >
                 <div className="flex flex-row justify-between">
-                  <p className="text-2xl font-semibold text-gray-900">
-                    {budget.name}
-                  </p>
+                  <div>
+                    <p className="text-2xl font-semibold text-gray-900">
+                      {budget.name}
+                    </p>
+                    <button
+                      onClick={() => deleteBudget(budget.id)} // define this handler
+                      className="text-red-600 hover:text-red-800 transition-colors"
+                      aria-label={`Delete budget ${budget.name}`}
+                    >
+                      <FaTrash size={24} />
+                    </button>
+                  </div>
                   <p className="text-2xl text-gray-600">{budget.max_amount}</p>
                 </div>
 

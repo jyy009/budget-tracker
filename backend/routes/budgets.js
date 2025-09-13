@@ -42,12 +42,11 @@ router.post("/", verifyToken, (req, res) => {
       [req.body.name, req.body.max_amount, req.user.id],
       function (err) {
         if (err) throw err;
-        newId = this.lastID; //built in. gives the auto increment integer
+        newId = this.lastID; 
         res.status(201);
 
         let data = {
-          // status: 201,
-          // message: `budget ${newId} saved by user ID: ${req.user.id}}`,
+        
           id: newId,
           name: req.body.name,
           max_amount: req.body.max_amount,
@@ -64,18 +63,38 @@ router.post("/", verifyToken, (req, res) => {
   }
 });
 
-router.delete("/:id", verifyToken, (req, res) => {
+router.delete("/:budgetId", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
+  const budgetId = req.params.budgetId;
+
+  const deleteExpensesSql = "DELETE FROM expenses WHERE budget_id = ?"
+db.run(deleteExpensesSql, [budgetId], function(err) {
+  if (err) {
+    return res.status(500).json({ error: "Failed to delete related expenses" });
+  }})
+
+
   const sql = "delete from budgets where id = ? and user_id = ?";
 
-  db.run(sql, [req.params.id, req.user.id], function (err) {
+  
+  if (!budgetId) {
+    return res.status(400).json({ error: "Missing budget ID" });
+  }
+  db.run(sql, [budgetId, req.user.id], function (err) {
+    console.log("User ID:", req.user?.id, "Budget ID:", budgetId);
+
     if (err) {
-      return res.status(500).json({ code: 500, status: err.message });
+        console.error("Delete error:", err);
+
+      return res.status(500).json({ error: "Database error during delete" });
     }
 
-    let data = { status: 200, message: `budget ${req.params.id} deleted` };
-    console.log(data);
-    res.status(200).json(data);
+    if (this.changes === 0) {
+      return res
+        .status(404)
+        .json({ error: "budget not found or unauthorized" });
+    }
+    res.json({ status: 200, message: `expense ${budgetId} deleted` });
   });
 });
 
