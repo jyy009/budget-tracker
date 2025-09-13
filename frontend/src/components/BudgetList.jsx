@@ -69,20 +69,32 @@ export const BudgetList = () => {
           <p className="text-center text-gray-700">You have no budgets!</p>
         )}
 
-        <ul>
+        <ul className="space-y-4">
           {budgetList.map((budget) => {
             return (
-              <li key={budget.id}>
-                <p>{budget.name}</p>
-                <p>{budget.max_amount}</p>
-                <Button
-                  onClick={() => openViewExpenseModal(budget.id)}
-                  text="View expense"
-                />
-                <Button
-                  onClick={() => openAddExpenseModal(budget.id)}
-                  text="Add expense"
-                />
+              <li
+                key={budget.id}
+                className="bg-white rounded-lg shadow-md p-4 flex flex-col gap-3"
+              >
+                <div className="flex flex-row justify-between">
+                  <p className="text-2xl font-semibold text-gray-900">
+                    {budget.name}
+                  </p>
+                  <p className="text-2xl text-gray-600">{budget.max_amount}</p>
+                </div>
+
+                <div className="flex flex-col items-end gap-3">
+                  <Button
+                    onClick={() => openViewExpenseModal(budget.id)}
+                    text="View expense"
+                    section="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-4 rounded-md transition-colors w-36"
+                  />
+                  <Button
+                    onClick={() => openAddExpenseModal(budget.id)}
+                    text="Add expense"
+                    section="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-4 rounded-md transition-colors w-36"
+                  />
+                </div>
               </li>
             );
           })}
