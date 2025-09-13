@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useExpense } from "../context/ExpenseContext";
+import { Title } from "../atoms/Title";
 
 export function Login() {
   const [username, setUsername] = useState("");
@@ -32,33 +33,37 @@ export function Login() {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h2>Login</h2>
+    <>
+      <Title text="Budget Tracker" />
 
-      <label htmlFor="username">Username </label>
-      <input
-        id="username"
-        type="text"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        placeholder="Username"
-        required
-      />
+      <form onSubmit={handleSubmit}>
+        <h2>Login</h2>
 
-      <label htmlFor="password">Password </label>
-      <input
-        id="password"
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="Password"
-        required
-      />
-      <button type="submit">Login</button>
-      <div>{message}</div>
-      <div>
-        No account? <Link to="/signup">Sign up</Link>
-      </div>
-    </form>
+        <label htmlFor="username">Username </label>
+        <input
+          id="username"
+          type="text"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Username"
+          required
+        />
+
+        <label htmlFor="password">Password </label>
+        <input
+          id="password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+          required
+        />
+        <button type="submit">Login</button>
+        <div>{message}</div>
+        <div>
+          No account? <Link to="/signup">Sign up</Link>
+        </div>
+      </form>
+    </>
   );
 }
