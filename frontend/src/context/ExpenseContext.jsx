@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from "react";
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { useAuth } from "./AuthContext";
 
 const ExpenseContext = createContext();
@@ -34,6 +34,27 @@ export const ExpenseProvider = ({ children }) => {
     });
   };
 
+  const fetchExpenses = useCallback(async () => {
+    try {
+      const response = await fetch(`${backend_url}/expenses`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch expenses");
+      }
+
+      const data = await response.json();
+      setExpenseList(data.expenses);
+    } catch (error) {
+      console.error("Error fetching expenses:", error);
+    }
+  }, [token,backend_url]);
+
   const deleteExpense = async (expenseId) => {
     try {
       const response = await fetch(`${backend_url}/expenses/${expenseId}`, {
@@ -54,6 +75,10 @@ export const ExpenseProvider = ({ children }) => {
       console.log("current expense list:", expenseList);
     }
   };
+
+   useEffect(() => {
+     console.log("current full expense list", expenseList);
+   }, [expenseList]);
 
   const [budgetFormData, setBudgetFormData] = useState({
     name: "",
@@ -110,9 +135,8 @@ export const ExpenseProvider = ({ children }) => {
 
       const data = await response.json();
       setBudgetList(data.budgets);
-      console.log("Fetched budget data:", data);
     } catch (error) {
-      console.error("Error fetching projects:", error);
+      console.error("Error fetching budgets:", error);
     } finally {
       setLoading(false);
     }
@@ -138,6 +162,7 @@ export const ExpenseProvider = ({ children }) => {
         viewExpenseList,
         setViewExpenseList,
         deleteBudget,
+        fetchExpenses
       }}
     >
       {children}

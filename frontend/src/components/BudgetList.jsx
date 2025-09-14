@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { AddExpenseModal } from "./AddExpenseModal";
 import { ViewExpenseModal } from "./ViewExpenseModal";
 import { FaTrash } from "react-icons/fa";
+import { Progress } from "flowbite-react";
 
 export const BudgetList = () => {
   const {
@@ -16,7 +17,9 @@ export const BudgetList = () => {
     backend_url,
     viewExpenseList,
     setViewExpenseList,
-    deleteBudget
+    deleteBudget,
+    expenseList,
+    fetchExpenses,
   } = useExpense();
   const { token } = useAuth();
   const [openBudgetId, setOpenBudgetId] = useState(null);
@@ -25,7 +28,9 @@ export const BudgetList = () => {
 
   useEffect(() => {
     fetchBudgets();
-  }, [fetchBudgets]);
+    fetchExpenses();
+    console.log("viewExpenseList", viewExpenseList);
+  }, [fetchBudgets, viewExpenseList, fetchExpenses]);
 
   const openAddExpenseModal = (budgetId) => setOpenBudgetId(budgetId);
   const closeAddExpenseModal = () => setOpenBudgetId(null);
@@ -49,7 +54,6 @@ export const BudgetList = () => {
 
       const data = await response.json();
       setViewExpenseList(data);
-      console.log("expense by budget:", data);
     } catch (error) {
       console.error("Error adding budget", error);
     } finally {
@@ -73,6 +77,14 @@ export const BudgetList = () => {
 
         <ul className="space-y-4">
           {budgetList.map((budget) => {
+            const totalExpensesForBudget = expenseList
+              .filter((expense) => expense.budget_id === budget.id)
+              .reduce((acc, exp) => acc + exp.amount, 0);
+            const progressPercent = Math.min(
+              100,
+              (totalExpensesForBudget / budget.max_amount) * 100
+            );
+
             return (
               <li
                 key={budget.id}
@@ -93,7 +105,24 @@ export const BudgetList = () => {
                   </div>
                   <p className="text-2xl text-gray-600">{budget.max_amount}</p>
                 </div>
-
+                {console.log(
+                  "progressPercent for budget",
+                  budget.id,
+                  progressPercent
+                )}
+                {/* <Progress
+                  progress={50}
+                  size="lg" // Makes the bar a bit smaller in height
+                  color="amber" // Amber fill color
+                  className="mt-2" // Margin top for spacing
+                  textLabelPosition="inside" // Position the label outside the bar for clarity
+                /> */}
+                <div className="w-full bg-gray-200 rounded-full h-4 mt-2">
+                  <div
+                    className="bg-amber-600 h-4 rounded-full transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  ></div>
+                </div>
                 <div className="flex flex-col items-end gap-3">
                   <Button
                     onClick={() => openViewExpenseModal(budget.id)}

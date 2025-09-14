@@ -67,26 +67,35 @@ router.post("/", verifyToken, (req, res) => {
   const sql =
     "insert into expenses(description, amount, user_id, budget_id) values (?, ?, ?, ?)";
 
-  let newId;
+  // let newId;
 
   const { description, amount, budget_id } = req.body;
   const userId = req.user.id;
 
-  try {
-    db.run(sql, [description, amount, userId, budget_id], function (err) {
-      if (err) throw err;
-      newId = this.lastID; //built in. gives the auto increment integer
-      res.status(201);
+  db.run(sql, [description, amount, userId, budget_id], function (err) {
+    // if (err) throw err;
+    // newId = this.lastID;
+    // res.status(201);
 
-      let data = { status: 201, message: `expense ${newId} saved` };
-      let content = JSON.stringify(data);
-      res.send(content);
-    });
-  } catch (err) {
-    console.log(err.message);
-    res.status(500);
-    res.send(`{"code": 468}, "status": "${err.message}"`);
-  }
+    if (err) {
+      console.error(err.message);
+      return res.status(500).json({ code: 468, status: err.message });
+    }
+    const newId = this.lastID;
+
+    // let data = { status: 201, message: `expense ${newId} saved` };
+    let data = {
+      id: newId,
+      description: description,
+      amount: amount,
+      budget_id: budget_id,
+      user_id: userId,
+    };
+    res.json(data);
+
+    // let content = JSON.stringify(data);
+    // res.send(content);
+  });
 });
 
 router.delete("/:expenseId", verifyToken, (req, res) => {
