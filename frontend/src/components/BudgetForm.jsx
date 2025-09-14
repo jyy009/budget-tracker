@@ -1,7 +1,7 @@
 
 import { useExpense } from "../context/ExpenseContext";
 import { Button } from "../atoms/Button";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 export const BudgetForm = () => {
@@ -15,6 +15,7 @@ export const BudgetForm = () => {
   } = useExpense();
 
   const { token } = useAuth();
+  const [formMessage, setFormMessage] = useState("")
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -22,6 +23,8 @@ export const BudgetForm = () => {
       ...prevData,
       [name]: value,
     }));
+
+    setFormMessage("")
   };
 
   const handleSubmit = async (e) => {
@@ -53,6 +56,7 @@ export const BudgetForm = () => {
 
       const data = await response.json();
       addBudget(data);
+      setFormMessage("Budget added!")
       console.log("data added to db", data);
       clearBudgetForm();
     } catch (error) {
@@ -98,6 +102,7 @@ export const BudgetForm = () => {
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
         </div>
+        {formMessage && <p className="text-amber-700">{formMessage}</p>}
 
         <Button type="submit" text="Add" />
       </form>

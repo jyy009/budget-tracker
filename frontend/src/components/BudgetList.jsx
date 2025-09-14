@@ -80,7 +80,7 @@ export const BudgetList = () => {
               >
                 <div className="flex flex-row justify-between">
                   <div className="flex items-center gap-3 min-w-0">
-                    <p className="max-w-2/3 truncate text-2xl font-semibold text-gray-900 ">
+                    <p className="max-w-[150px] truncate text-2xl font-semibold text-gray-900 ">
                       {budget.name}
                     </p>
                     <button
