@@ -42,11 +42,10 @@ router.post("/", verifyToken, (req, res) => {
       [req.body.name, req.body.max_amount, req.user.id],
       function (err) {
         if (err) throw err;
-        newId = this.lastID; 
+        newId = this.lastID;
         res.status(201);
 
         let data = {
-        
           id: newId,
           name: req.body.name,
           max_amount: req.body.max_amount,
@@ -67,16 +66,17 @@ router.delete("/:budgetId", verifyToken, (req, res) => {
   res.set("content-type", "application/json");
   const budgetId = req.params.budgetId;
 
-  const deleteExpensesSql = "DELETE FROM expenses WHERE budget_id = ?"
-db.run(deleteExpensesSql, [budgetId], function(err) {
-  if (err) {
-    return res.status(500).json({ error: "Failed to delete related expenses" });
-  }})
-
+  const deleteExpensesSql = "DELETE FROM expenses WHERE budget_id = ?";
+  db.run(deleteExpensesSql, [budgetId], function (err) {
+    if (err) {
+      return res
+        .status(500)
+        .json({ error: "Failed to delete related expenses" });
+    }
+  });
 
   const sql = "delete from budgets where id = ? and user_id = ?";
 
-  
   if (!budgetId) {
     return res.status(400).json({ error: "Missing budget ID" });
   }
@@ -84,7 +84,7 @@ db.run(deleteExpensesSql, [budgetId], function(err) {
     console.log("User ID:", req.user?.id, "Budget ID:", budgetId);
 
     if (err) {
-        console.error("Delete error:", err);
+      console.error("Delete error:", err);
 
       return res.status(500).json({ error: "Database error during delete" });
     }

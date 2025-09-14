@@ -27,7 +27,7 @@ export const SignUp = () => {
   return (
     <>
       <section className="flex flex-col font-[urbanist] px-6 max-w-sm mx-auto mt-8 gap-6">
-        <Title text="Budget Tracker" className="my-8 " />
+        <Title text="Budget Tracker" className="my-8 flex mx-auto" />
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <h2 className="font-[poppins] text-2xl font-medium text-amber-600 text-center tracking-tight leading-snug">
