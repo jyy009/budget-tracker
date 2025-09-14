@@ -76,16 +76,16 @@ export const BudgetList = () => {
             return (
               <li
                 key={budget.id}
-                className="bg-white rounded-lg shadow-md p-4 flex flex-col gap-3"
+                className="bg-stone-100 rounded-lg shadow-md p-4 flex flex-col gap-3"
               >
                 <div className="flex flex-row justify-between">
-                  <div>
-                    <p className="text-2xl font-semibold text-gray-900">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <p className="max-w-2/3 truncate text-2xl font-semibold text-gray-900 ">
                       {budget.name}
                     </p>
                     <button
-                      onClick={() => deleteBudget(budget.id)} // define this handler
-                      className="text-red-600 hover:text-red-800 transition-colors"
+                      onClick={() => deleteBudget(budget.id)}
+                      className="text-red-600 hover:text-red-800 flex-shrink-0 transition-colors"
                       aria-label={`Delete budget ${budget.name}`}
                     >
                       <FaTrash size={24} />
