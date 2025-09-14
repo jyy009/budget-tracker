@@ -1,5 +1,5 @@
 import { Button } from "../atoms/Button";
-// import { useState } from "react";
+import { useState } from "react";
 import { useExpense } from "../context/ExpenseContext";
 import { useAuth } from "../context/AuthContext";
 
@@ -14,6 +14,7 @@ export const ExpenseForm = () => {
   } = useExpense();
 
   const { token } = useAuth();
+  const [formMessage, setFormMessage] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -42,6 +43,7 @@ export const ExpenseForm = () => {
 
       const data = await response.json();
       addExpense(data);
+      setFormMessage("Expense Added!")
       console.log("expense data added to db:", data);
       clearExpenseForm();
     } catch (error) {
@@ -55,6 +57,8 @@ export const ExpenseForm = () => {
       ...prev,
       [name]: value,
     }));
+
+    setFormMessage("")
 
     console.log("expense data:", expenseFormData);
   };
@@ -75,6 +79,7 @@ export const ExpenseForm = () => {
             name="description"
             value={expenseFormData.description}
             onChange={handleInputChange}
+            required
             placeholder="Add new expense..."
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
@@ -94,6 +99,7 @@ export const ExpenseForm = () => {
             value={expenseFormData.amount}
             onChange={handleInputChange}
             placeholder="Add new expense..."
+            required
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
         </div>
@@ -110,13 +116,12 @@ export const ExpenseForm = () => {
             id="budget-select"
             onChange={handleInputChange}
             value={expenseFormData.budget_id}
-            // onFocus={() => setTaskFormSubmitted("")}
+            required
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           >
             <option value="" disabled>
               Select a budget
             </option>
-            <option value="test project">Test project</option>
             {budgetList.map((budget) => {
               return (
                 <option key={budget.id} value={budget.id}>
@@ -126,6 +131,7 @@ export const ExpenseForm = () => {
             })}
           </select>
         </div>
+        {formMessage && <p className="text-amber-700">{formMessage}</p>}
 
         <Button type="submit" text="Add" />
       </form>

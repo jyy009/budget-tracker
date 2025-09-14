@@ -13,7 +13,7 @@ export const AddExpenseModal = ({
     <Modal
       isOpen={isOpen}
       onRequestClose={onRequestClose}
-      overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+      overlayClassName="fixed inset-0 bg-stone-300 bg-opacity-70 flex items-center justify-center z-50"
       className={`bg-white rounded-lg shadow-xl max-w-md w-full p-6 mx-2 focus:outline-none ${className}`}
     >
       <h2 className="font-[poppins] text-2xl font-semibold text-amber-600 mb-4 text-center">

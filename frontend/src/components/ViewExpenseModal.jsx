@@ -17,7 +17,7 @@ export const ViewExpenseModal = ({
     <Modal
       isOpen={isOpen}
       onRequestClose={onRequestClose}
-      overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+      overlayClassName="fixed inset-0 bg-stone-300 bg-opacity-70 flex items-center justify-center z-50"
       className={`bg-white rounded-lg shadow-xl max-w-md w-full p-6 mx-2 focus:outline-none ${className}`}
     >
       <div className="flex flex-row justify-between items-center border-b border-gray-300 my-4">
@@ -27,7 +27,7 @@ export const ViewExpenseModal = ({
         <Button
           text="X"
           onClick={handleClose}
-          section=" hover:bg-amber-700  font-semibold py-2 px-4 rounded-md transition-colors w-10"
+          section="hover:bg-amber-700 font-semibold py-2 px-2 rounded-md transition-colors w-10"
         />
       </div>
 
@@ -41,8 +41,11 @@ export const ViewExpenseModal = ({
       <div>
         <ul className="flex flex-col space-y-4 mb-6">
           {expenses.map((exp) => (
-            <li key={exp.id} className="flex flex-row justify-between">
-              <p>{exp.description}</p>
+            <li
+              key={exp.id}
+              className="flex flex-row justify-between items-center"
+            >
+              <p className="max-w-1/2 truncate">{exp.description}</p>
               <div className="flex flex-row items-center gap-4">
                 <p>${exp.amount}</p>
                 <Button
