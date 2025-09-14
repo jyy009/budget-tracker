@@ -13,11 +13,17 @@ export const AddExpenseModal = ({
     <Modal
       isOpen={isOpen}
       onRequestClose={onRequestClose}
-      className={className}
+      overlayClassName="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+      className={`bg-white rounded-lg shadow-xl max-w-md w-full p-6 mx-2 focus:outline-none ${className}`}
     >
-      <h2>Add Expense</h2>
+      <h2 className="font-[poppins] text-2xl font-semibold text-amber-600 mb-4 text-center">
+        Add Expense
+      </h2>
       <ExpenseForm budgetId={budgetId} />
-      <Button text="Close" onClick={onClick} />
+
+      <div className="mt-6 flex justify-center">
+        <Button text="Close" onClick={onClick} />
+      </div>
     </Modal>
   );
 };

@@ -66,7 +66,7 @@ export const BudgetForm = () => {
 
   return (
     <div className="budget-form-container">
-      <form onSubmit={handleSubmit} className="add-budget-form">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-6">
         <div>
           <label htmlFor="name">Description </label>
           <input
@@ -75,18 +75,27 @@ export const BudgetForm = () => {
             name="name"
             value={budgetFormData.name}
             onChange={handleInputChange}
+            required
             placeholder="Add new budget..."
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
         </div>
 
         <div>
-          <label htmlFor="max_amount">Max Spending </label>
+          <label
+            htmlFor="max_amount"
+            className="block mb-1 font-medium text-gray-700"
+          >
+            Max Spending{" "}
+          </label>
           <input
             type="number"
             name="max_amount"
             value={budgetFormData.max_amount}
             onChange={handleInputChange}
+            required
             placeholder="Max spending amount..."
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
           />
         </div>
 

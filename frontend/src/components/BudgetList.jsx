@@ -6,6 +6,7 @@ import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
 import { AddExpenseModal } from "./AddExpenseModal";
 import { ViewExpenseModal } from "./ViewExpenseModal";
+import { FaTrash } from "react-icons/fa";
 
 export const BudgetList = () => {
   const {
@@ -15,6 +16,7 @@ export const BudgetList = () => {
     backend_url,
     viewExpenseList,
     setViewExpenseList,
+    deleteBudget
   } = useExpense();
   const { token } = useAuth();
   const [openBudgetId, setOpenBudgetId] = useState(null);
@@ -62,25 +64,48 @@ export const BudgetList = () => {
 
   return (
     <>
-      {loading && <p>loading...</p>}
+      {loading && <p className="text-center text-gray-700">loading...</p>}
 
-      <section>
-        {budgetList.length === 0 && !loading && <p>You have no budgets!</p>}
+      <section className="max-w-sm mx-auto mt-8 font-[urbanist] space-y-6">
+        {budgetList.length === 0 && !loading && (
+          <p className="text-center text-gray-700">You have no budgets!</p>
+        )}
 
-        <ul>
+        <ul className="space-y-4">
           {budgetList.map((budget) => {
             return (
-              <li key={budget.id}>
-                <p>{budget.name}</p>
-                <p>{budget.max_amount}</p>
-                <Button
-                  onClick={() => openViewExpenseModal(budget.id)}
-                  text="View expense"
-                />
-                <Button
-                  onClick={() => openAddExpenseModal(budget.id)}
-                  text="Add expense"
-                />
+              <li
+                key={budget.id}
+                className="bg-stone-100 rounded-lg shadow-md p-4 flex flex-col gap-3"
+              >
+                <div className="flex flex-row justify-between">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <p className="max-w-2/3 truncate text-2xl font-semibold text-gray-900 ">
+                      {budget.name}
+                    </p>
+                    <button
+                      onClick={() => deleteBudget(budget.id)}
+                      className="text-red-600 hover:text-red-800 flex-shrink-0 transition-colors"
+                      aria-label={`Delete budget ${budget.name}`}
+                    >
+                      <FaTrash size={24} />
+                    </button>
+                  </div>
+                  <p className="text-2xl text-gray-600">{budget.max_amount}</p>
+                </div>
+
+                <div className="flex flex-col items-end gap-3">
+                  <Button
+                    onClick={() => openViewExpenseModal(budget.id)}
+                    text="View expense"
+                    section="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-4 rounded-md transition-colors w-36"
+                  />
+                  <Button
+                    onClick={() => openAddExpenseModal(budget.id)}
+                    text="Add expense"
+                    section="bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2 px-4 rounded-md transition-colors w-36"
+                  />
+                </div>
               </li>
             );
           })}
