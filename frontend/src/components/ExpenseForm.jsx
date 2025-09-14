@@ -1,5 +1,5 @@
 import { Button } from "../atoms/Button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useExpense } from "../context/ExpenseContext";
 import { useAuth } from "../context/AuthContext";
 
