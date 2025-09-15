@@ -76,10 +76,6 @@ export const ExpenseProvider = ({ children }) => {
     }
   };
 
-   useEffect(() => {
-     console.log("current full expense list", expenseList);
-   }, [expenseList]);
-
   const [budgetFormData, setBudgetFormData] = useState({
     name: "",
     max_amount: "",

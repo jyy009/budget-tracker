@@ -1,7 +1,6 @@
-
 import { useExpense } from "../context/ExpenseContext";
 import { Button } from "../atoms/Button";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 
 export const BudgetForm = () => {
@@ -10,12 +9,10 @@ export const BudgetForm = () => {
     setBudgetFormData,
     addBudget,
     backend_url,
-    budgetList,
     clearBudgetForm,
   } = useExpense();
-
   const { token } = useAuth();
-  const [formMessage, setFormMessage] = useState("")
+  const [formMessage, setFormMessage] = useState("");
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -24,22 +21,19 @@ export const BudgetForm = () => {
       [name]: value,
     }));
 
-    setFormMessage("")
+    setFormMessage("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    console.log("Submitting form data:", budgetFormData);
 
     const dataToSubmit = {
       ...budgetFormData,
       max_amount: Number(budgetFormData.max_amount),
     };
 
-    if (!token) 
-    console.log("Token:", token);
-  
+    if (!token) console.log("Token:", token);
+
     try {
       const response = await fetch(`${backend_url}/budgets`, {
         method: "POST",
@@ -56,17 +50,12 @@ export const BudgetForm = () => {
 
       const data = await response.json();
       addBudget(data);
-      setFormMessage("Budget added!")
-      console.log("data added to db", data);
+      setFormMessage("Budget added!");
       clearBudgetForm();
     } catch (error) {
       console.error("Error adding budget", error);
     }
   };
-
-  useEffect(() => {
-    console.log("budget list:", budgetList);
-  }, [budgetList]);
 
   return (
     <div className="budget-form-container">

@@ -19,7 +19,7 @@ router.get("/", (req, res) => {
       rows.forEach((row) => {
         data.users.push({
           id: row.id,
-          username: row.username
+          username: row.username,
         });
       });
       let content = JSON.stringify(data);
@@ -42,7 +42,7 @@ router.post("/register", (req, res) => {
     if (err) {
       return res.status(400).json({ error: "Username already exists" });
     }
-  
+
     res.status(201).json({ message: "User registered", userId: this.lastID });
   });
 });
@@ -68,13 +68,12 @@ router.post("/login", (req, res) => {
       { id: user.id, username: user.username },
       JWT_SECRET,
       {
-        expiresIn: 86400, // 24 hours
+        expiresIn: 86400,
       }
     );
 
     res.json({ message: "Login successful", token });
   });
 });
-
 
 export default router;
