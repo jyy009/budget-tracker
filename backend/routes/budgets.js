@@ -36,30 +36,24 @@ router.post("/", verifyToken, (req, res) => {
 
   let newId;
 
-  try {
-    db.run(
-      sql,
-      [req.body.name, req.body.max_amount, req.user.id],
-      function (err) {
-        if (err) throw err;
-        newId = this.lastID;
-        res.status(201);
+  db.run(
+    sql,
+    [req.body.name, req.body.max_amount, req.user.id],
+    function (err) {
+      if (err) throw err;
+      newId = this.lastID;
+      res.status(201);
 
-        let data = {
-          id: newId,
-          name: req.body.name,
-          max_amount: req.body.max_amount,
-          user_id: req.user.id,
-        };
-        let content = JSON.stringify(data);
-        res.send(content);
-      }
-    );
-  } catch (err) {
-    console.log(err.message);
-    res.status(500);
-    res.send(`{"code": 468}, "status": "${err.message}"`);
-  }
+      let data = {
+        id: newId,
+        name: req.body.name,
+        max_amount: req.body.max_amount,
+        user_id: req.user.id,
+      };
+      let content = JSON.stringify(data);
+      res.send(content);
+    }
+  );
 });
 
 router.delete("/:budgetId", verifyToken, (req, res) => {

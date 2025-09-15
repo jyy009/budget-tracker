@@ -11,25 +11,20 @@ router.get("/", (req, res) => {
   res.set("Content-Type", "application/json");
   const sql = "select * from users";
   let data = { users: [] };
-  try {
-    db.all(sql, [], (err, rows) => {
-      if (err) {
-        return res.status(500).json({ error: err.message });
-      }
-      rows.forEach((row) => {
-        data.users.push({
-          id: row.id,
-          username: row.username
-        });
+
+  db.all(sql, [], (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    rows.forEach((row) => {
+      data.users.push({
+        id: row.id,
+        username: row.username,
       });
-      let content = JSON.stringify(data);
-      res.send(content);
     });
-  } catch (err) {
-    console.log(err.message);
-    res.status(467);
-    res.send(`{"code": 467}, "status": "${err.message}"`);
-  }
+    let content = JSON.stringify(data);
+    res.send(content);
+  });
 });
 
 router.post("/register", (req, res) => {
@@ -42,7 +37,7 @@ router.post("/register", (req, res) => {
     if (err) {
       return res.status(400).json({ error: "Username already exists" });
     }
-  
+
     res.status(201).json({ message: "User registered", userId: this.lastID });
   });
 });
@@ -75,6 +70,5 @@ router.post("/login", (req, res) => {
     res.json({ message: "Login successful", token });
   });
 });
-
 
 export default router;
