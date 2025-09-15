@@ -1,5 +1,5 @@
 import { Button } from "../atoms/Button";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useExpense } from "../context/ExpenseContext";
 import { useAuth } from "../context/AuthContext";
 
@@ -43,8 +43,7 @@ export const ExpenseForm = () => {
 
       const data = await response.json();
       addExpense(data);
-      setFormMessage("Expense Added!")
-      console.log("expense data added to db:", data);
+      setFormMessage("Expense Added!");
       clearExpenseForm();
     } catch (error) {
       console.error("Error adding budget", error);
@@ -57,10 +56,7 @@ export const ExpenseForm = () => {
       ...prev,
       [name]: value,
     }));
-
-    setFormMessage("")
-
-    console.log("expense data:", expenseFormData);
+    setFormMessage("");
   };
 
   return (

@@ -7,13 +7,13 @@ const verifyToken = async (req, res, next) => {
 
   if (!authHeader) return res.status(401).json({ message: "Access Denied" });
 
-  const token = authHeader.split(" ")[1]; // Expect "Bearer <token>"
+  const token = authHeader.split(" ")[1];
 
   if (!token) return res.status(401).json({ message: "Access Denied" });
 
   try {
     const verified = jwt.verify(token, JWT_SECRET);
-    req.user = verified; // Attach user info payload to req object
+    req.user = verified;
     next();
   } catch (err) {
     res.status(400).json({ message: "Invalid Token" });

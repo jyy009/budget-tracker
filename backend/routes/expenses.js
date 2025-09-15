@@ -67,23 +67,16 @@ router.post("/", verifyToken, (req, res) => {
   const sql =
     "insert into expenses(description, amount, user_id, budget_id) values (?, ?, ?, ?)";
 
-  // let newId;
-
   const { description, amount, budget_id } = req.body;
   const userId = req.user.id;
 
   db.run(sql, [description, amount, userId, budget_id], function (err) {
-    // if (err) throw err;
-    // newId = this.lastID;
-    // res.status(201);
-
     if (err) {
       console.error(err.message);
       return res.status(500).json({ code: 468, status: err.message });
     }
     const newId = this.lastID;
 
-    // let data = { status: 201, message: `expense ${newId} saved` };
     let data = {
       id: newId,
       description: description,
@@ -92,9 +85,6 @@ router.post("/", verifyToken, (req, res) => {
       user_id: userId,
     };
     res.json(data);
-
-    // let content = JSON.stringify(data);
-    // res.send(content);
   });
 });
 

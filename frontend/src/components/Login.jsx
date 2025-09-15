@@ -22,8 +22,6 @@ export function Login() {
     });
 
     const data = await res.json();
-    console.log("Token from server:", data.token); // Verify token exists here
-
     if (res.ok && data.token) {
       login(data.token);
       navigate("/home");

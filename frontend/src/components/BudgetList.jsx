@@ -1,13 +1,10 @@
 import { useExpense } from "../context/ExpenseContext";
 import { useEffect, useState } from "react";
-import Modal from "react-modal";
-import { ExpenseForm } from "./ExpenseForm";
 import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
 import { AddExpenseModal } from "./AddExpenseModal";
 import { ViewExpenseModal } from "./ViewExpenseModal";
 import { FaTrash } from "react-icons/fa";
-import { Progress } from "flowbite-react";
 
 export const BudgetList = () => {
   const {
@@ -29,7 +26,6 @@ export const BudgetList = () => {
   useEffect(() => {
     fetchBudgets();
     fetchExpenses();
-    console.log("viewExpenseList", viewExpenseList);
   }, [fetchBudgets, viewExpenseList, fetchExpenses]);
 
   const openAddExpenseModal = (budgetId) => setOpenBudgetId(budgetId);
@@ -105,21 +101,10 @@ export const BudgetList = () => {
                   </div>
                   <p className="text-2xl text-gray-600">{budget.max_amount}</p>
                 </div>
-                {console.log(
-                  "progressPercent for budget",
-                  budget.id,
-                  progressPercent
-                )}
-                {/* <Progress
-                  progress={50}
-                  size="lg" // Makes the bar a bit smaller in height
-                  color="amber" // Amber fill color
-                  className="mt-2" // Margin top for spacing
-                  textLabelPosition="inside" // Position the label outside the bar for clarity
-                /> */}
+
                 <div className="w-full bg-gray-200 rounded-full h-4 mt-2">
                   <div
-                    className="bg-amber-600 h-4 rounded-full transition-all duration-300"
+                    className="bg-sky-500 h-4 rounded-full transition-all duration-300"
                     style={{ width: `${progressPercent}%` }}
                   ></div>
                 </div>
@@ -148,6 +133,7 @@ export const BudgetList = () => {
           onClick={closeAddExpenseModal}
         />
 
+        {/* Modal for viewing expenses */}
         <ViewExpenseModal
           isOpen={openViewExpenseModalId}
           onRequestClose={closeViewExpensesModal}
