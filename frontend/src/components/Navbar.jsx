@@ -1,5 +1,4 @@
 import { Title } from "../atoms/Title";
-import { Button } from "../atoms/Button";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 

@@ -1,6 +1,5 @@
 import sqlite3 from "sqlite3";
 
-// Open a database file named budget.db (creates if not exists)
 const db = new sqlite3.Database("./budget.db", (err) => {
   if (err) {
     console.error("Error opening database", err.message);
