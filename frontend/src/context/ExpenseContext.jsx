@@ -1,10 +1,4 @@
-import {
-  createContext,
-  useContext,
-  useState,
-  useCallback,
-  useEffect,
-} from "react";
+import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { useAuth } from "./AuthContext";
 
 const ExpenseContext = createContext();
@@ -12,6 +6,7 @@ const ExpenseContext = createContext();
 export const ExpenseProvider = ({ children }) => {
   const [expenseList, setExpenseList] = useState([]);
   const [viewExpenseList, setViewExpenseList] = useState([]);
+
   const [budgetList, setBudgetList] = useState([]);
   const [loading, setLoading] = useState(true);
   const { token } = useAuth();
@@ -58,7 +53,7 @@ export const ExpenseProvider = ({ children }) => {
     } catch (error) {
       console.error("Error fetching expenses:", error);
     }
-  }, [token, backend_url]);
+  }, [token,backend_url]);
 
   const deleteExpense = async (expenseId) => {
     try {
@@ -80,6 +75,10 @@ export const ExpenseProvider = ({ children }) => {
       console.log("current expense list:", expenseList);
     }
   };
+
+   useEffect(() => {
+     console.log("current full expense list", expenseList);
+   }, [expenseList]);
 
   const [budgetFormData, setBudgetFormData] = useState({
     name: "",
@@ -103,7 +102,9 @@ export const ExpenseProvider = ({ children }) => {
       });
 
       if (!response.ok) throw new Error("Error deleting expense");
+
       setBudgetList((prev) => prev.filter((budget) => budget.id !== budgetId));
+
     } catch (error) {
       console.error("Error deleting expense", error);
     } finally {
@@ -161,7 +162,7 @@ export const ExpenseProvider = ({ children }) => {
         viewExpenseList,
         setViewExpenseList,
         deleteBudget,
-        fetchExpenses,
+        fetchExpenses
       }}
     >
       {children}

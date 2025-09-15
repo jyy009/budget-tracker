@@ -7,6 +7,8 @@ import { Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import { useAuth } from "./context/AuthContext";
 
+
+
 export const App = () => {
   const ProtectedRoute = ({ children }) => {
     const { token } = useAuth();
@@ -16,6 +18,7 @@ export const App = () => {
   return (
     <AuthProvider>
       <ExpenseProvider>
+        
         <Routes>
           <Route path="/" element={<Navigate to="/signup" />} />
           <Route path="/signup" element={<SignUp />} />

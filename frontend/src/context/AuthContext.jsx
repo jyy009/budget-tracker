@@ -1,11 +1,21 @@
-import { createContext, useContext, useState, useEffect, useMemo } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo,
+} from "react";
 
 const AuthContext = createContext(null);
 
+
 export const AuthProvider = ({ children }) => {
+
   const [token, setToken] = useState(
     () => localStorage.getItem("token") || null
   );
+
+
   const [user, setUser] = useState(null);
 
   // Sync token to localStorage when it changes
@@ -23,12 +33,13 @@ export const AuthProvider = ({ children }) => {
     if (userData) setUser(userData);
   };
 
+  // Logout function to clear token and user data
   const logout = () => {
     setToken(null);
     setUser(null);
   };
 
-  // Memoize context value to avoid unnecessary re-renders
+  // Memoize the context value to avoid unnecessary re-renders
   const value = useMemo(
     () => ({
       token,
